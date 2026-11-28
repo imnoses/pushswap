@@ -45,4 +45,12 @@ void				print_bench(t_data *d, const t_algo *algo);
 
 int					quicky_dp(t_data *d);
 
+int					cost_of_rotate_to(t_stack s, int idx);
+
+int					get_position_of(t_stack s, int value);
+
+int					rotate_a_to(t_data *d, int idx);
+
+int					rotate_b_to(t_data *d, int idx);
+
 #endif

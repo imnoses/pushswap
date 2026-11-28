@@ -11,17 +11,12 @@
 /* ************************************************************************** */
 
 #include "algos.h"
+#include "greedy_insertion.h"
 #include "push_swap.h"
 
-// PLACEHOLDERS! Each one gets replaced by the real algorithm.
-// They record no ops and report success, so the output is NOT sorted yet.
+// PLACEHOLDER! Gets replaced by the real algorithm.
+// It records no ops and reports success, so the output is NOT sorted yet.
 int	medium(t_data *d)
-{
-	(void)d;
-	return (1);
-}
-
-int	simple(t_data *d)
 {
 	(void)d;
 	return (1);
@@ -32,7 +27,7 @@ const t_algo	*select_algo(t_data *d)
 	static const t_algo	table[] = {
 	{"quicky_dp", C_N_LOG_N, quicky_dp},
 	{"medium", C_SQRT_N, medium},
-	{"simple", C_QUADRATIC, simple},
+	{"simple", C_QUADRATIC, greedy_insertion},
 	};
 
 	if (d->strategy == F_UNSELECTED)
