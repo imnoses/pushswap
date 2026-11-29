@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 15:14:17 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/28 21:24:39 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/11/29 13:12:25 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ t_part	determine_part(t_chunk chunk, t_split split, int rank)
 	return (P_HIGH);
 }
 
-static t_location	dest_of(t_location from, t_part part)
+t_location	dest_of(t_location from, t_part part)
 {
 	static const t_location	table[LOCATION_COUNT][3] = {
 	{L_B_BOT, L_A_BOT, L_B_TOP},
@@ -69,7 +69,7 @@ int	split_chunk(t_data *d, t_chunk c, t_split s, t_chunk out[3])
 	return (1);
 }
 
-int	sort_chunk(t_data *d, t_chunk c)
+int	sort_chunk(t_data *d, t_chunk c, t_dp_table *t)
 {
 	t_chunk	chunks[3];
 	t_split	s;
@@ -78,14 +78,14 @@ int	sort_chunk(t_data *d, t_chunk c)
 		return (1);
 	if (c.size == 1)
 		return (run_route(d, c.loc, L_A_TOP));
-	s = equal_thirds_split(c);
+	s = get_dp_split(t, c.loc, c.size);
 	if (!split_chunk(d, c, s, chunks))
 		return (0);
-	if (!sort_chunk(d, chunks[P_HIGH]))
+	if (!sort_chunk(d, chunks[P_HIGH], t))
 		return (0);
-	if (!sort_chunk(d, chunks[P_MID]))
+	if (!sort_chunk(d, chunks[P_MID], t))
 		return (0);
-	if (!sort_chunk(d, chunks[P_LOW]))
+	if (!sort_chunk(d, chunks[P_LOW], t))
 		return (0);
 	return (1);
 }
