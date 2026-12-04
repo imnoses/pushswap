@@ -41,4 +41,10 @@ int					ls_off(const t_lstate *s, int list);
 
 int					ls_apply(t_lstate *s, t_op op);
 
+int					perm_rank(const unsigned char *e, int m);
+
+void				perm_unrank(int rank, int m, unsigned char *e);
+
+int					fact(int n);
+
 #endif
