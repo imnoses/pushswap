@@ -6,11 +6,10 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/29 12:44:24 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/29 12:45:17 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/01 18:42:50 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "chunks.h"
 #include "locations.h"
 #include "pivots.h"
 #include <stddef.h>
