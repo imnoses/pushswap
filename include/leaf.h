@@ -37,6 +37,15 @@ typedef struct s_atom
 	t_location		to;
 }					t_atom;
 
+// composition of lengths of the 4 locations
+typedef struct s_comp
+{
+	int				m;
+	int				count;
+	unsigned char	id[K_LEAF + 1][K_LEAF + 1][K_LEAF + 1];
+	unsigned char	len[(K_LEAF + 1) * (K_LEAF + 1) * (K_LEAF + 1)][LOC_COUNT];
+}					t_comp;
+
 int					ls_off(const t_lstate *s, int list);
 
 int					ls_apply(t_lstate *s, t_op op);
@@ -46,5 +55,11 @@ int					perm_rank(const unsigned char *e, int m);
 void				perm_unrank(int rank, int m, unsigned char *e);
 
 int					fact(int n);
+
+void				comp_build(t_comp *comp, int m);
+
+int					ls_encode(const t_comp *comp, const t_lstate *s);
+
+void				ls_decode(const t_comp *comp, int n, t_lstate *s);
 
 #endif
