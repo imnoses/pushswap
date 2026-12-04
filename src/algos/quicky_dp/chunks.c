@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 15:14:17 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/29 13:12:25 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/04 13:55:39 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ t_part	determine_part(t_chunk chunk, t_split split, int rank)
 
 t_location	dest_of(t_location from, t_part part)
 {
-	static const t_location	table[LOCATION_COUNT][3] = {
+	static const t_location	table[LOC_COUNT][3] = {
 	{L_B_BOT, L_A_BOT, L_B_TOP},
 	{L_B_BOT, L_B_TOP, L_A_TOP},
 	{L_A_BOT, L_B_BOT, L_A_TOP},

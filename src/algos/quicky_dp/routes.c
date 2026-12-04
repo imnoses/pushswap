@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 14:28:13 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/28 14:52:37 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/04 13:55:40 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 
 static const t_route	*get_route(t_location from, t_location to)
 {
-	static const t_route	table[LOCATION_COUNT][LOCATION_COUNT] = {
+	static const t_route	table[LOC_COUNT][LOC_COUNT] = {
 	{{0, {0}}, {1, {RA}}, {1, {PB}}, {2, {PB, RB}}},
 	{{1, {RRA}}, {0, {0}}, {2, {RRA, PB}}, {3, {RRA, PB, RB}}},
 	{{1, {PA}}, {2, {PA, RA}}, {0, {0}}, {1, {RB}}},

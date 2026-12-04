@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 13:57:47 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/28 14:48:22 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/04 13:47:59 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ typedef enum e_location
 	L_A_BOT,
 	L_B_TOP,
 	L_B_BOT,
-	LOCATION_COUNT
+	LOC_COUNT
 }			t_location;
 
 typedef struct s_route

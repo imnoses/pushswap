@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/29 11:26:49 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/29 12:59:51 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/04 13:54:19 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,14 @@ int	build_dp_table(t_dp_table *t)
 	t_location	loc;
 	size_t		i;
 
-	t->cells = ft_calloc((t->n + 1) * LOCATION_COUNT, sizeof(t_dp_cell));
+	t->cells = ft_calloc((t->n + 1) * LOC_COUNT, sizeof(t_dp_cell));
 	if (!t->cells)
 		return (0);
 	i = 0;
 	while (++i <= t->n)
 	{
 		loc = -1;
-		while (++loc < LOCATION_COUNT)
+		while (++loc < LOC_COUNT)
 		{
 			if (i == 1)
 			{
