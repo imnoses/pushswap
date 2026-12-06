@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/06 10:12:32 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 17:48:19 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 21:01:46 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static void	bfs_expand(t_bfs *b, unsigned int state_encoding)
 		bfs_visit(b, state, current_op, new_distance);
 }
 
-int	run_lead_bfs(t_bfs *b, int m)
+int	run_leaf_bfs(t_bfs *b, int m)
 {
 	comp_build(&b->comp, m);
 	b->m = m;
@@ -86,5 +86,7 @@ int	run_lead_bfs(t_bfs *b, int m)
 	bfs_seed(b);
 	while (b->head < b->tail)
 		bfs_expand(b, b->queue[b->head++]);
+	free(b->queue);
+	b->queue = NULL;
 	return (1);
 }

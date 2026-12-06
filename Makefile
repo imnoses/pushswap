@@ -31,6 +31,7 @@ SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 			  $(SRC_DIR)/algos/quicky_dp/dp.c \
 			  $(SRC_DIR)/algos/quicky_dp/dp_table.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_bfs.c \
+			  $(SRC_DIR)/algos/quicky_dp/leaf_bfs_solver.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_codec.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_codec_perm_rank.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_ops.c \

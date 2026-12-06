@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/29 15:45:31 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 17:48:23 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 21:30:03 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,13 @@ void				ls_decode(const t_comp *comp, int n, t_lstate *s);
 
 void				bfs_free(t_bfs *b);
 
-int					run_lead_bfs(t_bfs *b, int m);
+int					run_leaf_bfs(t_bfs *b, int m);
+
+void				bfs_solve(t_data *d, t_chunk *chunk,
+						t_bfs bfs_array[K_LEAF]);
+
+int					init_bfs_array(t_bfs bfs_array[K_LEAF]);
+
+void				free_bfs_array(t_bfs bfs_array[K_LEAF]);
 
 #endif
