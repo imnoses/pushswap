@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 13:57:47 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/04 13:47:59 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 21:16:55 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,18 +24,25 @@ typedef enum e_location
 	L_B_TOP,
 	L_B_BOT,
 	LOC_COUNT
-}			t_location;
+}				t_location;
 
 typedef struct s_route
 {
-	size_t	len;
-	t_op	ops[3];
-}			t_route;
+	size_t		len;
+	t_op		ops[3];
+}				t_route;
 
-int			loc_at(t_data *d, t_location location, size_t i);
+typedef struct s_chunk
+{
+	t_location	loc;
+	int			lo;
+	size_t		size;
+}				t_chunk;
 
-size_t		route_len(t_location from, t_location to);
+int				loc_at(t_data *d, t_location location, size_t i);
 
-int			run_route(t_data *d, t_location from, t_location to);
+size_t			route_len(t_location from, t_location to);
+
+int				run_route(t_data *d, t_location from, t_location to);
 
 #endif
