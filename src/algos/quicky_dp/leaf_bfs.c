@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/06 10:12:32 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 10:43:06 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 17:48:19 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,6 @@ void	bfs_free(t_bfs *b)
 {
 	free(b->dist);
 	free(b->queue);
-}
-
-void	bfs_push(t_bfs *b, unsigned int leaf_encoding, unsigned char distance)
-{
-	b->dist[leaf_encoding] = distance;
-	b->queue[b->tail] = leaf_encoding;
-	b->tail++;
 }
 
 static void	bfs_seed(t_bfs *b)
@@ -41,10 +34,44 @@ static void	bfs_seed(t_bfs *b)
 	leaf.len[2] = 0;
 	leaf.len[3] = 0;
 	leaf_encoding = ls_encode(&b->comp, &leaf);
-	bfs_push(b, leaf_encoding, 0);
+	b->dist[leaf_encoding] = 0;
+	b->queue[b->tail] = leaf_encoding;
+	b->tail++;
 }
 
-int	bfs_init(t_bfs *b, int m)
+/**
+ * Visits a BFS state + op combination to see if a new state will be reached.
+ * `state` is given by value so the callers version doesnt change.
+ */
+static void	bfs_visit(t_bfs *b, t_lstate state, t_op op, unsigned char distance)
+{
+	unsigned int	encoding;
+
+	if (!ls_apply(&state, op))
+		return ;
+	encoding = ls_encode(&b->comp, &state);
+	if (b->dist[encoding] == 255)
+	{
+		b->dist[encoding] = distance;
+		b->queue[b->tail] = encoding;
+		b->tail++;
+	}
+}
+
+static void	bfs_expand(t_bfs *b, unsigned int state_encoding)
+{
+	t_lstate		state;
+	int				current_op;
+	unsigned char	new_distance;
+
+	new_distance = b->dist[state_encoding] + 1;
+	ls_decode(&b->comp, state_encoding, &state);
+	current_op = -1;
+	while (++current_op < OP_COUNT)
+		bfs_visit(b, state, current_op, new_distance);
+}
+
+int	run_lead_bfs(t_bfs *b, int m)
 {
 	comp_build(&b->comp, m);
 	b->m = m;
@@ -57,5 +84,7 @@ int	bfs_init(t_bfs *b, int m)
 	b->head = 0;
 	b->tail = 0;
 	bfs_seed(b);
+	while (b->head < b->tail)
+		bfs_expand(b, b->queue[b->head++]);
 	return (1);
 }
