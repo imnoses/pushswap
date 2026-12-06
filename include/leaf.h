@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/29 15:45:31 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/04 13:47:53 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 10:41:25 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,17 @@ typedef struct s_comp
 	unsigned char	len[(K_LEAF + 1) * (K_LEAF + 1) * (K_LEAF + 1)][LOC_COUNT];
 }					t_comp;
 
+typedef struct s_bfs
+{
+	t_comp			comp;
+	int				m;
+	unsigned int	total;
+	unsigned char	*dist;
+	unsigned int	*queue;
+	unsigned int	head;
+	unsigned int	tail;
+}					t_bfs;
+
 int					ls_off(const t_lstate *s, int list);
 
 int					ls_apply(t_lstate *s, t_op op);
@@ -61,5 +72,12 @@ void				comp_build(t_comp *comp, int m);
 int					ls_encode(const t_comp *comp, const t_lstate *s);
 
 void				ls_decode(const t_comp *comp, int n, t_lstate *s);
+
+void				bfs_free(t_bfs *b);
+
+int					bfs_init(t_bfs *b, int m);
+
+void				bfs_push(t_bfs *b, unsigned int leaf_encoding,
+						unsigned char distance);
 
 #endif
