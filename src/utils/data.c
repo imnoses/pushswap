@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 21:28:18 by spuschma          #+#    #+#             */
-/*   Updated: 2026/11/27 21:36:30 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 20:47:49 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,17 @@
 #include "push_swap.h"
 #include <stddef.h>
 #include <stdlib.h>
+
+void	free_data(t_data *data)
+{
+	if (!data)
+		return ;
+	free(data->a.arr);
+	free(data->b.arr);
+	free(data->ops.buf);
+	free(data->initial_arr);
+	free(data);
+}
 
 // Resets d in place to its starting state: ranks in a, empty b, no ops.
 void	rewind_data(t_data *d)

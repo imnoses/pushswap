@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/28 14:53:03 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/27 21:36:23 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 20:47:52 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,17 +56,6 @@ int	ft_strcmp(const char *s1, const char *s2)
 	while (s1[++i] && s1[i] == s2[i])
 		;
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
-}
-
-void	free_data(t_data *data)
-{
-	if (!data)
-		return ;
-	free(data->a.arr);
-	free(data->b.arr);
-	free(data->ops.buf);
-	free(data->initial_arr);
-	free(data);
 }
 
 void	exit_if(int condition, t_data *data)
