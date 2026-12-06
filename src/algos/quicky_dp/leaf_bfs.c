@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/06 10:12:32 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 21:01:46 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 23:39:54 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ void	bfs_free(t_bfs *b)
 {
 	free(b->dist);
 	free(b->queue);
+	b->dist = NULL;
+	b->queue = NULL;
 }
 
 static void	bfs_seed(t_bfs *b)

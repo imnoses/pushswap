@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 16:41:44 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 21:15:01 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 23:37:09 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ int	quicky_dp(t_data *d)
 	t.n = d->n;
 	if (!build_dp_table(&t))
 		return (0);
-	init_bfs_array(bfs_array);
+	if (!init_bfs_array(bfs_array))
+		return (free_bfs_array(bfs_array), free_dp_table(&t), 0);
 	everything.loc = L_A_TOP;
 	everything.lo = 0;
 	everything.size = d->n;
