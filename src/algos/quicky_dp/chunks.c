@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 15:14:17 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 21:17:48 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 00:00:23 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ t_part	determine_part(t_chunk chunk, t_split split, int rank)
 t_location	dest_of(t_location from, t_part part)
 {
 	static const t_location	table[LOC_COUNT][3] = {
-	{L_B_BOT, L_A_BOT, L_B_TOP},
+	{L_B_BOT, L_B_TOP, L_A_BOT},
 	{L_B_BOT, L_B_TOP, L_A_TOP},
-	{L_A_BOT, L_B_BOT, L_A_TOP},
-	{L_A_BOT, L_B_TOP, L_A_TOP},
+	{L_B_BOT, L_A_BOT, L_A_TOP},
+	{L_B_TOP, L_A_BOT, L_A_TOP},
 	};
 
 	return (table[from][part]);
@@ -77,6 +77,11 @@ int	sort_chunk(t_data *d, t_chunk c, t_dp_table *t, t_bfs bfs_array[K_LEAF])
 
 	if (c.size == 0)
 		return (1);
+	(void)"If a chunk is the whole stack it can be treated as being on top";
+	if (c.loc == L_A_BOT && d->a.size == c.size)
+		c.loc = L_A_TOP;
+	if (c.loc == L_B_BOT && d->b.size == c.size)
+		c.loc = L_B_TOP;
 	if (c.size <= K_LEAF)
 		return (bfs_solve(d, &c, bfs_array), 1);
 	s = get_dp_split(t, c.loc, c.size);
