@@ -39,7 +39,11 @@ SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 			  $(SRC_DIR)/algos/quicky_dp/quicky_dp.c \
 			  $(SRC_DIR)/algos/quicky_dp/routes.c \
 			  $(SRC_DIR)/algos/selector.c \
+			  $(SRC_DIR)/algos/simple/greedy_cost.c \
+			  $(SRC_DIR)/algos/simple/greedy_execute.c \
 			  $(SRC_DIR)/algos/simple/greedy_insertion.c \
+			  $(SRC_DIR)/algos/simple/greedy_small.c \
+			  $(SRC_DIR)/algos/simple/greedy_target.c \
 			  $(SRC_DIR)/bench/bench.c \
 			  $(SRC_DIR)/main.c \
 			  $(SRC_DIR)/ops/ops_logic.c \
