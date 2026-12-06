@@ -6,11 +6,10 @@
 /*   By: paziehen <paziehen@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:16:10 by paziehen         #+#    #+#              */
-/*   Updated: 2026/12/03 16:11:41 by paziehen        ###   ########.fr        */
+/*   Updated: 2026/12/06 18:05:55 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "algos.h"
 #include "greedy_insertion.h"
 
 // this one seeks the maximum value in a stack
@@ -62,9 +61,11 @@ int	position_of_min(t_stack *s)
 	return ((int)i_min);
 }
 
-// The Target in b is the highest number in the stack,that is smaller than value.
+// The Target in b is the highest number in the stack,that is smaller than
+// value.
 // Later on b will get rotated until target is at the top.
-// Value will then be pushed onto it,so that the stack will be in descending order.
+// Value will then be pushed onto it,so that the stack will be in descending
+// order.
 int	target_in_b(t_stack *s, int value)
 {
 	int		target;
