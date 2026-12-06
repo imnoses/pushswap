@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 21:23:40 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/29 13:12:05 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 22:38:18 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ typedef struct s_dp_cell
 {
 	size_t		cost;
 	t_split		split;
+	size_t		pair_cost;
+	t_split		pair_split;
 }				t_dp_cell;
 
 typedef struct s_dp_table

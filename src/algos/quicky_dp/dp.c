@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/29 11:26:49 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 20:55:27 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 22:59:59 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,46 +43,56 @@ static size_t	scaled_avg_bfs_leaf_cost(size_t m, t_location loc)
 	return (scaled_avg_cost[m][loc]);
 }
 
-static size_t	calculate_cost(t_dp_table *t, t_location loc, size_t i,
-		size_t ns[3])
+static size_t	part_cost(t_dp_table *t, t_location loc, t_part part,
+		size_t size)
 {
-	size_t	cost;
-	t_part	part;
+	t_location	dest;
 
-	if (ns[0] == i || ns[1] == i || ns[2] == i)
-		return (SIZE_MAX);
-	cost = 0;
-	part = -1;
-	while (++part < 3)
-	{
-		cost += ns[part] * route_len(loc, dest_of(loc, part)) * LEAF_COST_SCALE;
-		cost += get_cell(t, dest_of(loc, part), ns[part])->cost;
-	}
-	return (cost);
+	dest = dest_of(loc, part);
+	return (size * route_len(loc, dest) * LEAF_COST_SCALE + get_cell(t, dest,
+			size)->cost);
 }
 
-static void	fill_cell(t_dp_table *t, t_location loc, size_t i)
+static void	fill_2way_cost(t_dp_table *t, t_location loc, size_t s)
 {
 	t_dp_cell	*cell;
-	size_t		ns[3];
+	size_t		low;
 	size_t		cost;
 
-	cell = get_cell(t, loc, i);
-	cell->cost = SIZE_MAX;
-	ns[P_LOW] = -1;
-	while (++ns[P_LOW] < i)
+	cell = get_cell(t, loc, s);
+	cell->pair_cost = SIZE_MAX;
+	low = -1;
+	while (++low <= s)
 	{
-		ns[P_MID] = -1;
-		while (++ns[P_MID] + ns[P_LOW] <= i)
+		cost = part_cost(t, loc, P_LOW, low);
+		cost += part_cost(t, loc, P_MID, s - low);
+		if (cost < cell->pair_cost)
 		{
-			ns[P_HIGH] = i - ns[P_LOW] - ns[P_MID];
-			cost = calculate_cost(t, loc, i, ns);
-			if (cost < cell->cost)
-			{
-				cell->cost = cost;
-				cell->split.n_low = ns[P_LOW];
-				cell->split.n_mid = ns[P_MID];
-			}
+			cell->pair_cost = cost;
+			cell->pair_split.n_low = low;
+			cell->pair_split.n_mid = s - low;
+		}
+	}
+}
+
+static void	fill_3way_cost(t_dp_table *t, t_location loc, size_t n)
+{
+	t_dp_cell	*cell;
+	t_dp_cell	*pair;
+	size_t		s;
+	size_t		cost;
+
+	cell = get_cell(t, loc, n);
+	cell->cost = SIZE_MAX;
+	s = 0;
+	while (++s < n)
+	{
+		pair = get_cell(t, loc, s);
+		cost = pair->pair_cost + part_cost(t, loc, P_HIGH, n - s);
+		if (cost < cell->cost)
+		{
+			cell->cost = cost;
+			cell->split = pair->pair_split;
 		}
 	}
 }
@@ -104,8 +114,11 @@ int	build_dp_table(t_dp_table *t)
 			if (i <= K_LEAF)
 				get_cell(t, loc, i)->cost = scaled_avg_bfs_leaf_cost(i, loc);
 			else
-				fill_cell(t, loc, i);
+				fill_3way_cost(t, loc, i);
 		}
+		loc = -1;
+		while (++loc < LOC_COUNT)
+			fill_2way_cost(t, loc, i);
 	}
 	return (1);
 }
