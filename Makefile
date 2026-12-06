@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/06 10:42:17 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/06 21:30:38 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 			  $(SRC_DIR)/algos/quicky_dp/chunks.c \
 			  $(SRC_DIR)/algos/quicky_dp/dp.c \
 			  $(SRC_DIR)/algos/quicky_dp/dp_table.c \
-			  $(SRC_DIR)/algos/quicky_dp/leaf_bfs_structure.c \
+			  $(SRC_DIR)/algos/quicky_dp/leaf_bfs.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_codec.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_codec_perm_rank.c \
 			  $(SRC_DIR)/algos/quicky_dp/leaf_ops.c \
