@@ -15,7 +15,10 @@
 
 # include "locations.h"
 // Must stay under 10 at all times
-# define K_LEAF 6
+# define K_LEAF 7
+
+// 9! so for every k <= 9, LEAF_COST_SCALE divides k!
+# define LEAF_COST_SCALE 362880
 
 typedef struct s_lstate
 {

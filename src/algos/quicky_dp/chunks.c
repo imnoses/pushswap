@@ -6,11 +6,12 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 15:14:17 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/04 13:55:39 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 21:17:48 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "chunks.h"
+#include "leaf.h"
 #include "locations.h"
 #include "pivots.h"
 #include "push_swap.h"
@@ -69,23 +70,23 @@ int	split_chunk(t_data *d, t_chunk c, t_split s, t_chunk out[3])
 	return (1);
 }
 
-int	sort_chunk(t_data *d, t_chunk c, t_dp_table *t)
+int	sort_chunk(t_data *d, t_chunk c, t_dp_table *t, t_bfs bfs_array[K_LEAF])
 {
 	t_chunk	chunks[3];
 	t_split	s;
 
 	if (c.size == 0)
 		return (1);
-	if (c.size == 1)
-		return (run_route(d, c.loc, L_A_TOP));
+	if (c.size <= K_LEAF)
+		return (bfs_solve(d, &c, bfs_array), 1);
 	s = get_dp_split(t, c.loc, c.size);
 	if (!split_chunk(d, c, s, chunks))
 		return (0);
-	if (!sort_chunk(d, chunks[P_HIGH], t))
+	if (!sort_chunk(d, chunks[P_HIGH], t, bfs_array))
 		return (0);
-	if (!sort_chunk(d, chunks[P_MID], t))
+	if (!sort_chunk(d, chunks[P_MID], t, bfs_array))
 		return (0);
-	if (!sort_chunk(d, chunks[P_LOW], t))
+	if (!sort_chunk(d, chunks[P_LOW], t, bfs_array))
 		return (0);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 16:41:44 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/29 13:12:51 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/06 21:15:01 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
  */
 
 #include "chunks.h"
+#include "leaf.h"
 #include "locations.h"
 #include "pivots.h"
 #include "push_swap.h"
@@ -26,14 +27,17 @@ int	quicky_dp(t_data *d)
 	t_chunk		everything;
 	t_dp_table	t;
 	int			ret;
+	t_bfs		bfs_array[K_LEAF];
 
 	t.n = d->n;
 	if (!build_dp_table(&t))
 		return (0);
+	init_bfs_array(bfs_array);
 	everything.loc = L_A_TOP;
 	everything.lo = 0;
 	everything.size = d->n;
-	ret = sort_chunk(d, everything, &t);
+	ret = sort_chunk(d, everything, &t, bfs_array);
 	free_dp_table(&t);
+	free_bfs_array(bfs_array);
 	return (ret);
 }

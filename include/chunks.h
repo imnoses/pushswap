@@ -13,6 +13,7 @@
 #ifndef CHUNKS_H
 # define CHUNKS_H
 
+# include "leaf.h"
 # include "locations.h"
 # include "pivots.h"
 # include <stddef.h>
@@ -28,7 +29,8 @@ t_part		determine_part(t_chunk chunk, t_split split, int rank);
 
 int			split_chunk(t_data *d, t_chunk c, t_split s, t_chunk out[3]);
 
-int			sort_chunk(t_data *d, t_chunk c, t_dp_table *t);
+int			sort_chunk(t_data *d, t_chunk c, t_dp_table *t,
+				t_bfs bfs_array[K_LEAF]);
 
 t_location	dest_of(t_location from, t_part part);
 
