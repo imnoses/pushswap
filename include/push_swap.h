@@ -55,6 +55,7 @@ typedef struct s_data
 	t_stack			b;
 	t_strategy		strategy;
 	int				is_bench;
+	int				is_count_only;
 	size_t			n;
 	t_ops			ops;
 	unsigned int	disorder;

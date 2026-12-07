@@ -104,6 +104,8 @@ static void	pars_flags(int argc, char **argv, t_data *d)
 			d->strategy = F_MEDIU * ++set[1];
 		else if (ft_strcmp(argv[i], "--complex") == 0)
 			d->strategy = F_COMPL * ++set[1];
+		else if (ft_strcmp(argv[i], "--count-only") == 0)
+			d->is_count_only = ++set[2];
 		else
 			set[0] = 2;
 	}
