@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 16:41:44 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 23:37:09 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 21:04:58 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,33 @@
  */
 
 #include "chunks.h"
+#include "greedy_insertion.h"
 #include "leaf.h"
 #include "locations.h"
+#include "optimization.h"
 #include "pivots.h"
 #include "push_swap.h"
+#include <stdlib.h>
+
+static void	test_greedy(t_data *d)
+{
+	t_data	*copy;
+
+	copy = copy_data(d);
+	if (!copy)
+		return ;
+	rewind_data(copy);
+	greedy_insertion(copy);
+	optimize_ops_list(&copy->ops);
+	optimize_ops_list(&d->ops);
+	if (copy->ops.len < d->ops.len)
+	{
+		free(d->ops.buf);
+		d->ops = copy->ops;
+		copy->ops.buf = NULL;
+	}
+	free_data(copy);
+}
 
 int	quicky_dp(t_data *d)
 {
@@ -40,5 +63,7 @@ int	quicky_dp(t_data *d)
 	ret = sort_chunk(d, everything, &t, bfs_array);
 	free_dp_table(&t);
 	free_bfs_array(bfs_array);
+	if (d->n < 40)
+		test_greedy(d);
 	return (ret);
 }
