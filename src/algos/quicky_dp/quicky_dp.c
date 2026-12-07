@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 16:41:44 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/07 21:04:58 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 23:01:42 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,8 @@ int	quicky_dp(t_data *d)
 	int			ret;
 	t_bfs		bfs_array[K_LEAF];
 
+	if (is_sorted(d))
+		return (1);
 	t.n = d->n;
 	if (!build_dp_table(&t))
 		return (0);
@@ -63,7 +65,7 @@ int	quicky_dp(t_data *d)
 	ret = sort_chunk(d, everything, &t, bfs_array);
 	free_dp_table(&t);
 	free_bfs_array(bfs_array);
-	if (d->n < 40)
+	if (d->n <= 1000)
 		test_greedy(d);
 	return (ret);
 }
