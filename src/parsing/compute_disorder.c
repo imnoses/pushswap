@@ -6,7 +6,7 @@
 /*   By: paziehen <paziehen@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/21 20:04:31 by paziehen         #+#    #+#              */
-/*   Updated: 2026/11/23 17:19:38 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 15:55:10 by paziehen        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,3 @@ unsigned int	compute_disorder(int *arr, size_t size)
 	}
 	return ((unsigned int)((mistakes * 10000) / total_pairs));
 }
-
-// #include <stdio.h>
-//
-// int	main(void)
-// {
-// 	int	arr[] = {4, 3, 2, 1};
-//
-// 	printf("%lu\n", compute_disorder(arr, 4));
-// }
