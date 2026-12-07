@@ -6,10 +6,11 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/07 18:27:22 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/07 22:12:27 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
+MAKEFLAGS += --no-print-directory
 NAME = push_swap
 
 CC = cc
@@ -68,8 +69,8 @@ DEPS = $(OBJS:.o=.d)
 
 all: $(LIBFT) $(NAME)
 
-$(NAME): $(LIBFT) $(OBJS) $(LIBS)
-	$(CC) $(OBJS) $(LIBFT) -o $(NAME) $(LIBS)
+$(NAME): $(LIBFT) $(OBJS)
+	$(CC) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(OBJ_DIR)/%.o: %.c Makefile
 	@mkdir -p $(dir $@)
@@ -78,15 +79,15 @@ $(OBJ_DIR)/%.o: %.c Makefile
 $(LIBFT): libft ;
 
 libft:
-	$(MAKE) -C $(LIBFT_DIR)
+	@$(MAKE) -C $(LIBFT_DIR)
 
 clean:
 	$(RM) -r $(OBJ_DIR)
-	$(MAKE) -C $(LIBFT_DIR) clean
+	@$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	@$(MAKE) -C $(LIBFT_DIR) fclean
 
 re:
 	$(MAKE) fclean

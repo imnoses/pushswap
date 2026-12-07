@@ -6,14 +6,14 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/09/13 15:42:53 by spuschma         #+#    #+#               #
-#    Updated: 2026/09/17 12:34:02 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/07 22:14:39 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= libft.a
 
 CC		= cc
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -O2
 CPPFLAGS	= -MMD -MP
 DEBUG		?= 0
 RM		= rm -f
@@ -75,6 +75,7 @@ OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 DEPS		= $(OBJS:.o=.d)
 
 all: $(NAME)
+	@:
 
 $(NAME): $(OBJS)
 	$(RM) $(NAME)
