@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 15:51:41 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/28 21:49:52 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 15:32:45 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ const t_algo	*select_algo(t_data *d)
 {
 	static const t_algo	table[] = {
 	{"quicky_dp", C_N_LOG_N, quicky_dp},
-	{"medium", C_SQRT_N, medium},
+	{"medium", C_SQRT_N, ksort},
 	{"simple", C_QUADRATIC, greedy_insertion},
 	};
 

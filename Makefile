@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/07 13:58:45 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/07 15:34:31 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,6 +25,7 @@ OBJ_DIR = obj
 SRC_DIR = src
 
 SRCS		= $(SRC_DIR)/algos/common/helpers.c \
+			  $(SRC_DIR)/algos/medium/ksort.c \
 			  $(SRC_DIR)/algos/quicky_dp/chunks.c \
 			  $(SRC_DIR)/algos/quicky_dp/dp.c \
 			  $(SRC_DIR)/algos/quicky_dp/dp_table.c \
