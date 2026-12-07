@@ -27,7 +27,7 @@ static void	count_ops(t_ops ops, size_t *counts)
 static void	print_row(size_t *counts, size_t start, size_t end)
 {
 	static const char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb", "ra",
-			"rb", "rr", "rra", "rrb", "rrr"};
+		"rb", "rr", "rra", "rrb", "rrr"};
 	size_t				i;
 
 	printferr("[bench] ");

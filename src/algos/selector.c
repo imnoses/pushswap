@@ -24,11 +24,12 @@ int	medium(t_data *d)
 
 const t_algo	*select_algo(t_data *d)
 {
-	static const t_algo table[] = {
-		{"Complex", C_N_LOG_N, quicky_dp},
-		{"Medium", C_SQRT_N, ksort},
-		{"Simple", C_QUADRATIC, greedy_insertion},
+	static const t_algo	table[] = {
+	{"Complex", C_N_LOG_N, quicky_dp},
+	{"Medium", C_SQRT_N, ksort},
+	{"Simple", C_QUADRATIC, greedy_insertion},
 	};
+
 	if (d->strategy == F_COMPL)
 		return (&table[0]);
 	if (d->strategy == F_MEDIU)
