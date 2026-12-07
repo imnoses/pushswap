@@ -6,10 +6,11 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/26 17:53:16 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/27 21:35:38 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 14:00:23 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 #include "algos.h"
+#include "optimization.h"
 #include "push_swap.h"
 #include <stddef.h>
 
@@ -21,6 +22,7 @@ int	main(int argc, char **argv)
 	d = pars_args(argc, argv);
 	algo = select_algo(d);
 	exit_if(!algo || !algo->solve(d) || d->ops.error, d);
+	optimize_ops_list(&d->ops);
 	exit_if(!verify(d), d);
 	print_ops(d->ops);
 	if (d->is_bench)

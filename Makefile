@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/06 21:30:38 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/07 13:58:45 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,10 +14,8 @@ NAME = push_swap
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -O2
 CPPFLAGS = -MMD -MP -I. -Iinclude -I$(LIBFT_DIR)
-AR = ar
-ARFLAGS = rcs
 RM = rm -f
 
 LIBFT_DIR	= libft
@@ -48,6 +46,8 @@ SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 			  $(SRC_DIR)/main.c \
 			  $(SRC_DIR)/ops/ops_logic.c \
 			  $(SRC_DIR)/ops/ops_table.c \
+			  $(SRC_DIR)/optimization/mergepass.c \
+			  $(SRC_DIR)/optimization/mergepass_helpers.c \
 			  $(SRC_DIR)/ops/push_swap_ops.c \
 			  $(SRC_DIR)/ops/push_swap_reverse_rotate_ops.c \
 			  $(SRC_DIR)/ops/push_swap_rotate_ops.c \

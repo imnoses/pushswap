@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/28 14:15:29 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/27 21:23:44 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 12:10:51 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,8 @@ typedef enum e_op
 	RRA,
 	RRB,
 	RRR,
-	OP_COUNT
+	OP_COUNT,
+	NO_OP
 }					t_op;
 
 typedef struct s_ops
