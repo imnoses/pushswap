@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 15:51:41 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/07 15:32:45 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 17:39:29 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,6 @@ const t_algo	*select_algo(t_data *d)
 	{"simple", C_QUADRATIC, greedy_insertion},
 	};
 
-	if (d->strategy == F_UNSELECTED)
-		return (NULL);
 	if (d->strategy == F_COMPL)
 		return (&table[0]);
 	if (d->strategy == F_MEDIU)

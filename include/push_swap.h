@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/28 14:15:29 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/07 12:10:51 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 17:39:41 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 
 typedef enum e_strategy
 {
-	F_UNSELECTED = 0,
 	F_ADAPT,
 	F_SIMPL,
 	F_MEDIU,

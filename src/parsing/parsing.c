@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/28 17:06:36 by spuschma         #+#    #+#              */
-/*   Updated: 2026/11/27 17:38:22 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/07 17:53:57 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-static t_data	*init_stacks(int *numbers, int n, t_strategy strategy,
-		int is_bench)
+static t_data	*init_stacks(int *numbers, int n)
 {
 	t_data	*d;
 
@@ -25,8 +24,6 @@ static t_data	*init_stacks(int *numbers, int n, t_strategy strategy,
 		exit((ft_putendl_fd("Error", 2), free(numbers), 1));
 	d->initial_arr = numbers;
 	d->n = n;
-	d->strategy = strategy;
-	d->is_bench = is_bench;
 	d->a.size = n;
 	d->a.cap = n;
 	d->b.cap = n;
@@ -59,36 +56,6 @@ static size_t	count_dooku(int n, char **list)
 	return (result);
 }
 
-static int	check_flags(int argc, char **argv, t_strategy *strategy,
-		int *is_bench)
-{
-	int	i;
-
-	*strategy = 0;
-	*is_bench = 0;
-	i = 1;
-	while (i < 3 && i < argc && argv[i][0] == '-' && argv[i][1] == '-')
-	{
-		if (!*is_bench && ft_strcmp(argv[i], "--bench") == 0)
-			*is_bench = 1;
-		else if (!*strategy)
-		{
-			*strategy += (ft_strcmp(argv[i], "--adaptive") == 0) * F_ADAPT;
-			*strategy += (ft_strcmp(argv[i], "--simple") == 0) * F_SIMPL;
-			*strategy += (ft_strcmp(argv[i], "--medium") == 0) * F_MEDIU;
-			*strategy += (ft_strcmp(argv[i], "--complex") == 0) * F_COMPL;
-			if (!*strategy)
-				exit((ft_putendl_fd("Error", 2), 1));
-		}
-		else
-			exit((ft_putendl_fd("Error", 2), 1));
-		i++;
-	}
-	if (!*strategy)
-		*strategy = F_ADAPT;
-	return (i);
-}
-
 static ssize_t	fill_array(int argc, char **argv, int *nums)
 {
 	int		err;
@@ -118,15 +85,42 @@ static ssize_t	fill_array(int argc, char **argv, int *nums)
 	return (j);
 }
 
+static void	pars_flags(int argc, char **argv, t_data *d)
+{
+	int		i;
+	char	set[3];
+
+	ft_bzero(set, sizeof(set));
+	i = 0;
+	while (++i < argc && argv[i][0] == '-' && argv[i][1] == '-')
+	{
+		if (ft_strcmp(argv[i], "--bench") == 0)
+			d->is_bench = ++set[0];
+		else if (ft_strcmp(argv[i], "--adaptive") == 0)
+			d->strategy = F_ADAPT * ++set[1];
+		else if (ft_strcmp(argv[i], "--simple") == 0)
+			d->strategy = F_SIMPL * ++set[1];
+		else if (ft_strcmp(argv[i], "--medium") == 0)
+			d->strategy = F_MEDIU * ++set[1];
+		else if (ft_strcmp(argv[i], "--complex") == 0)
+			d->strategy = F_COMPL * ++set[1];
+		else
+			set[0] = 2;
+	}
+	if (set[0] > 1 || set[1] > 1 || set[2] > 1)
+		exit((ft_putendl_fd("Error", 2), free_data(d), 0));
+}
+
 t_data	*pars_args(int argc, char **argv)
 {
-	int			offset;
-	int			*nums;
-	ssize_t		size;
-	t_strategy	strategy;
-	int			is_bench;
+	int		offset;
+	int		*nums;
+	ssize_t	size;
+	t_data	*data;
 
-	offset = check_flags(argc, argv, &strategy, &is_bench);
+	offset = 0;
+	while (++offset < argc && argv[offset][0] == '-' && argv[offset][1] == '-')
+		;
 	size = count_dooku(argc - offset, argv + offset);
 	nums = malloc(size * sizeof(int));
 	if (!nums && size > 0)
@@ -136,5 +130,7 @@ t_data	*pars_args(int argc, char **argv)
 		exit((free(nums), 0));
 	if (size < 0 || !index_array(nums, size))
 		exit((ft_putendl_fd("Error", 2), free(nums), 1));
-	return (init_stacks(nums, size, strategy, is_bench));
+	data = init_stacks(nums, size);
+	pars_flags(argc, argv, data);
+	return (data);
 }
