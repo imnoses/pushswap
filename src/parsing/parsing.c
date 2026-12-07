@@ -108,7 +108,7 @@ static void	pars_flags(int argc, char **argv, t_data *d)
 			set[0] = 2;
 	}
 	if (set[0] > 1 || set[1] > 1 || set[2] > 1)
-		exit((ft_putendl_fd("Error", 2), free_data(d), 0));
+		exit((ft_putendl_fd("Error", 2), free_data(d), 1));
 }
 
 t_data	*pars_args(int argc, char **argv)
