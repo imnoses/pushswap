@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/07 15:34:31 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/07 18:27:22 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,6 +44,8 @@ SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 			  $(SRC_DIR)/algos/simple/greedy_small.c \
 			  $(SRC_DIR)/algos/simple/greedy_target.c \
 			  $(SRC_DIR)/bench/bench.c \
+			  $(SRC_DIR)/bench/print_error/printferr.c \
+			  $(SRC_DIR)/bench/print_error/printerr_formats.c \
 			  $(SRC_DIR)/main.c \
 			  $(SRC_DIR)/ops/ops_logic.c \
 			  $(SRC_DIR)/ops/ops_table.c \
