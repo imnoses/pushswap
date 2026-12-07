@@ -6,7 +6,7 @@
 /*   By: paziehen <paziehen@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/21 20:04:31 by paziehen         #+#    #+#              */
-/*   Updated: 2026/12/07 15:55:10 by paziehen        ###   ########.fr        */
+/*   Updated: 2026/12/07 16:02:26 by paziehen        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 
 /*
  * Function for calculating disorder metric:
- * Return is in unisgned int and will be unformated.
+ * Return is in unsigned int and will be unformated.
  * Return unformated:	XXX for a disorder value	< 10%
- *			XXXX for a disorder value	> 10%
+ *			XXXX for a disorder value	10% < Value < 100%
+ *			10000 for a disorder value	= 100%
  *			0 for no disorder at all and array size < 2
  * To match the output asked by the subject, we will need to put a '.' between
  * the second and third to last digit and a '%' at the end. If there is less
