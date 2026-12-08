@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/07 13:22:21 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/08 14:39:09 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/08 15:23:44 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
@@ -118,35 +118,3 @@ char	*get_next_line(int fd)
 		return (free(l.str), NULL);
 	return (l.str[l.nl + 1] = 0, l.str);
 }
-
-/*
-#include <fcntl.h>
-#include <stdio.h>
-
-int	main(int argc, char **argv)
-{
-		int		fd;
-		char	*line;
-
-		if (argc < 2)
-		{
-				printf("No file provided, using STDIN!\n");
-				fd = 0;
-		}
-		else
-				fd = open(argv[1], O_RDONLY);
-		printf("Every time you press Enter you get a line of the file\n\n");
-		line = malloc(1);
-		while (line)
-		{
-				free(line);
-				line = get_next_line(fd);
-				if (fd)
-				{
-						printf("\033[A");
-						getchar();
-				}
-				printf("%s", line);
-		}
-}
-*/
