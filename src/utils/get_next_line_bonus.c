@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/07 13:22:21 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/08 15:23:44 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/08 16:25:46 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
@@ -98,6 +98,9 @@ char	*get_next_line(int fd)
 	static char	*bufs[1024];
 	t_line		l;
 
+	if (fd == -1)
+		while (++fd < 1024)
+			(free(bufs[fd]), bufs[fd] = NULL);
 	if (fd < 0 || fd >= 1024 || !init_line(bufs[fd], &l))
 		return (NULL);
 	bufs[fd] = NULL;

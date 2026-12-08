@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/08 13:27:32 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/08 15:11:35 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/08 16:35:47 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,12 @@ int	main(int argc, char **argv)
 	while (op && op[0] != '\n')
 	{
 		if (!parse_op(d, op))
-			exit((free(op), free_data(d), ft_putendl_fd("Error", 2), 1));
+		{
+			get_next_line(-1);
+			free(op);
+			free_data(d);
+			exit((ft_putendl_fd("Error", 2), 1));
+		}
 		free(op);
 		op = get_next_line(0);
 	}
