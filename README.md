@@ -6,7 +6,7 @@
 
 The most important thing to understand for this to make sense is that $O()$ notation is an upper bound. There are other notations like $\Theta()$ that are sharp bounds. What that means is that everything in $O(n\log{n})$ is also in $O(n \sqrt{n})$ and $O(n^2)$.
 
-### Simple strategy: greedy insertion (O(n²))
+### Simple strategy: greedy insertion ($O(n²)$)
 
 **Idea.** Keep stack B sorted in descending order, then bring everything
 back to A in order. At each step, insert whichever element of A is cheapest
@@ -35,6 +35,24 @@ on 100 random values, the runs averaged 630 operations, and on 500 random
 values, 5958 operations.
 After optimization, runs for 100 random values averaged 582 operations, and
 on 500 random values, 5338 operations.
+
+### Medium strategy: K-sort ($O(n \sqrt n)$)
+
+**Idea.** We keep rotating stack a and look for the i-th biggest element, accepting elements up to k bigger.
+When we find an acceptable element we push it to b and increment i. If the element is below i, we also rotate it down to the bottom of b.
+This way we have bigger values further out from the center and thereby closer to the edges where it can be pushed to a.
+As soon as we moved everything to b, we start inserting the elements back to a, starting with the biggest. Because of the way we pushed them to b initially, the biggest can't be far from the edge.
+One small optimization is that if the 2nd biggest element is closer than the biggest, that one will be pushed and after pushing the biggest, `sa` will be executed to set the order right again.
+
+**Why it is $O(n\sqrt n)$.**
+Push phase: The window always contains k+1 elements that are still in a. This means one full rotation of a moves k+1 elements to b. So we have $\frac{n}{k}$ sweeps taking in total $\leq \frac{n^2}{k}$ ops.
+
+Pull phase: The current highest element on b is always within k elements of the edge. Moving that element therefor means at most k ops. Moving n elements therefor has an upper bound of $O(nk)$.
+
+k grows like $\sqrt(n).
+
+All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$. Thus $O(n\sqrt n)$.
+
 
 ### Benchmark mode
 
