@@ -137,7 +137,7 @@ In benchmark mode the report gets printed to stderr.
 | Flag         | Strategy                                           |
 |--------------|----------------------------------------------------|
 | `--simple`   | Greedy insertion, O(n²)                            |
-| `--medium`   | Chunk-based, O(n√n)                                |
+| `--medium`   | K-Sort, O(n√n)                                     |
 | `--complex`  | Quicksort with DP-chosen pivots, O(n log n)        |
 | `--adaptive` | Chooses a strategy from the input's disorder       |
 | *(none)*     | Same as `--adaptive`                               |
