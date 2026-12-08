@@ -3,6 +3,7 @@
 obj/
 *.d
 push_swap
+checker
 compile_commands.json
 *.out
 *.swp
