@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/08 13:27:32 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/08 14:39:47 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/08 15:11:35 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	main(int argc, char **argv)
 	t_data	*d;
 	char	*op;
 
-	if ((argc > 1 && argv[1][1] == '-') || (argc > 2 && argv[2][1] == '-'))
+	if (argc > 1 && argv[1][0] && argv[1][1] == '-')
 		exit((ft_putendl_fd("Error", 2), 1));
 	d = pars_args(argc, argv);
 	op = get_next_line(0);
