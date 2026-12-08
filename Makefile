@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/08 14:41:28 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/08 14:54:31 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,8 +23,9 @@ RM = rm -f
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-OBJ_DIR = obj/push_swap
-B_OBJ_DIR = obj/bonus
+OBJ_DIR_ROOT = obj
+OBJ_DIR = $(OBJ_DIR_ROOT)/push_swap
+B_OBJ_DIR = $(OBJ_DIR_ROOT)/bonus
 SRC_DIR = src
 
 SRCS		= $(SRC_DIR)/algos/common/helpers.c \
@@ -138,6 +139,7 @@ libft:
 clean:
 	$(RM) -r $(OBJ_DIR)
 	$(RM) -r $(B_OBJ_DIR)
+	$(RM) -r $(OBJ_DIR_ROOT)
 	@$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
