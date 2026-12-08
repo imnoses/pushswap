@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/08 14:54:31 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/08 20:25:07 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -67,32 +67,9 @@ SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 			  $(SRC_DIR)/utils/helpers.c
 
 B_SRCS		= $(SRC_DIR)/algos/common/helpers.c \
-			  $(SRC_DIR)/algos/medium/ksort.c \
-			  $(SRC_DIR)/algos/quicky_dp/chunks.c \
-			  $(SRC_DIR)/algos/quicky_dp/dp.c \
-			  $(SRC_DIR)/algos/quicky_dp/dp_table.c \
-			  $(SRC_DIR)/algos/quicky_dp/leaf_bfs.c \
-			  $(SRC_DIR)/algos/quicky_dp/leaf_bfs_solver.c \
-			  $(SRC_DIR)/algos/quicky_dp/leaf_codec.c \
-			  $(SRC_DIR)/algos/quicky_dp/leaf_codec_perm_rank.c \
-			  $(SRC_DIR)/algos/quicky_dp/leaf_ops.c \
-			  $(SRC_DIR)/algos/quicky_dp/locations.c \
-			  $(SRC_DIR)/algos/quicky_dp/quicky_dp.c \
-			  $(SRC_DIR)/algos/quicky_dp/routes.c \
-			  $(SRC_DIR)/algos/selector.c \
-			  $(SRC_DIR)/algos/simple/greedy_cost.c \
-			  $(SRC_DIR)/algos/simple/greedy_execute.c \
-			  $(SRC_DIR)/algos/simple/greedy_insertion.c \
-			  $(SRC_DIR)/algos/simple/greedy_small.c \
-			  $(SRC_DIR)/algos/simple/greedy_target.c \
-			  $(SRC_DIR)/bench/bench.c \
-			  $(SRC_DIR)/bench/print_error/printferr.c \
-			  $(SRC_DIR)/bench/print_error/printerr_formats.c \
 			  $(SRC_DIR)/_bonus.c \
 			  $(SRC_DIR)/ops/ops_logic.c \
 			  $(SRC_DIR)/ops/ops_table.c \
-			  $(SRC_DIR)/optimization/mergepass.c \
-			  $(SRC_DIR)/optimization/mergepass_helpers.c \
 			  $(SRC_DIR)/ops/push_swap_ops.c \
 			  $(SRC_DIR)/ops/push_swap_reverse_rotate_ops.c \
 			  $(SRC_DIR)/ops/push_swap_rotate_ops.c \
