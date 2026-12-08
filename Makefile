@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/08 20:25:07 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/08 20:50:48 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,16 +16,14 @@ B_NAME = checker
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror -O2
+CFLAGS = -Wall -Wextra -Werror -O2 -fno-tree-loop-distribute-patterns
 CPPFLAGS = -MMD -MP -I. -Iinclude -I$(LIBFT_DIR)
 RM = rm -f
 
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-OBJ_DIR_ROOT = obj
-OBJ_DIR = $(OBJ_DIR_ROOT)/push_swap
-B_OBJ_DIR = $(OBJ_DIR_ROOT)/bonus
+OBJ_DIR = obj
 SRC_DIR = src
 
 SRCS		= $(SRC_DIR)/algos/common/helpers.c \
@@ -84,7 +82,7 @@ B_SRCS		= $(SRC_DIR)/algos/common/helpers.c \
 
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
-B_OBJS = $(B_SRCS:%.c=$(B_OBJ_DIR)/%.o)
+B_OBJS = $(B_SRCS:%.c=$(OBJ_DIR)/%.o)
 
 DEPS = $(OBJS:.o=.d)
 
@@ -104,7 +102,7 @@ $(OBJ_DIR)/%.o: %.c Makefile
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
-$(B_OBJ_DIR)/%.o: %.c Makefile
+$(OBJ_DIR)/%.o: %.c Makefile
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
@@ -115,8 +113,6 @@ libft:
 
 clean:
 	$(RM) -r $(OBJ_DIR)
-	$(RM) -r $(B_OBJ_DIR)
-	$(RM) -r $(OBJ_DIR_ROOT)
 	@$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
