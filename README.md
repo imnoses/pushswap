@@ -4,7 +4,6 @@
 
 ## Algorithms
 
-The most important thing to understand for this to make sense is that $O()$ notation is an upper bound. There are other notations like $\Theta()$ that are sharp bounds. What that means is that everything in $O(n\log{n})$ is also in $O(n \sqrt{n})$ and $O(n^2)$.
 
 ### Simple strategy: greedy insertion ($O(n²)$)
 
@@ -52,6 +51,38 @@ Pull phase: The current highest element on b is always within k elements of the 
 k grows like $\sqrt(n).
 
 All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$. Thus $O(n\sqrt n)$.
+
+### Complex strategy: 3-Way Quick Sort with DP for finding ideal Pivots ($O(n \log n)$)
+
+#### Basic Concept
+We treat each end of each stack as one location, giving us 4. This means that from every location we can push to 3 others.
+We then split the current chunk into low, middle and high numbers, (pivots determined by DP described below) pushing each part into its own location.
+When we recursively split the largest chunk until it has less than K_LEAF elements.
+At this point the leaf solver finds the ideal path from that location and permutation of relative ranks to having all elements sorted at the top of a.
+
+#### Dynamic Programming for finding Pivots
+Instead of splitting the chunk into equal thirds we use Dynamic Programming to determine the ideal split (ignoring later optimization).
+The rational behind that is that moving to different locations has different costs associated with it. Moving from A_BOT to A_TOP for example takes only one op (rra), while moving the same element to B_BOT takes 3 (rra, pb, rb).
+DP now calculates the ideal split for n elements starting by n=1 for every location. Only after figuring it out for all 4 locations n is incremented. 
+Up to n=K_LEAF it takes the average cost of moving n elements sorted to the top of a suing the leaf solver.
+After that the cost is calculated by trying every split and adding the previously calculated costs for each part at its destination location.
+
+**Runtime and Performance improvements of DP.** The naive version of this DP would run in $O(n^3)$ steps (not operations!). While the subject doesn't care about runtime and at n=500 a few seconds are acceptable, decreasing the runtime complexity makes the algorithm work for larger n in reasonable time.
+Luckily there is a very simple way of getting it down to $O(n^2)$. Along with computing the 3-Way split, we also compute the ideal 2-Way split as if we only had low and mid parts available.
+Those can the be used by later cells, only splitting into two again, between the pre calculated ideal 2-Way and the high part. This way each part only compares at most $n$ options, $n$ times.
+This results in a runtime of $O(n^2)$ which in practice executes in ms for n=500 and very reasonable time for large n.
+
+#### BFS Leaf Solver
+At the end of each recursive call of splitting chunks there needs to be a critereum when to stop.
+The naive approach is to top once there is only one element, since that is naturally sorted.
+A little more interesting is to stop at 2 elements and swap them if necessary.
+The same idea we can take further, by increasing the amount if elements and storing how to idealy solve them to the top of a.
+For this I have implemented a Breadth First Search (BFS) algorithm, exploring every possible permutation of k elements at all 4 locations and finding the fastest way to our goal (sorted at the top of a)
+Because every operation has an operation that exactly undoes it, the cost from the goal to any state is the same as from the state to the goal.
+This means we can start at the goal and try all 11 ops, storing what state we've reached with which cost.
+After that we can start at each of those states and see where we end up tying all the 11 ops.
+If it is a new state we store it with cost 2. If its a state we already reached (by nature with lower or equivilant cost) we ignore it.
+We keep going with this approach until we have found every permutation of K_LEAF leafs.
 
 
 ### Benchmark mode
