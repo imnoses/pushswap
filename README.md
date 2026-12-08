@@ -37,7 +37,7 @@ on 500 random values, 5338 operations.
 
 ### Medium strategy: K-sort ($O(n \sqrt n)$)
 
-**Idea.** We keep rotating stack a and look for the i-th biggest element, accepting elements up to k bigger.
+**Idea.** We keep rotating stack a and look for the i-th smallest element, accepting elements up to k bigger.
 When we find an acceptable element we push it to b and increment i. If the element is below i, we also rotate it down to the bottom of b.
 This way we have bigger values further out from the center and thereby closer to the edges where it can be pushed to a.
 As soon as we moved everything to b, we start inserting the elements back to a, starting with the biggest. Because of the way we pushed them to b initially, the biggest can't be far from the edge.
@@ -48,7 +48,7 @@ Push phase: The window always contains k+1 elements that are still in a. This me
 
 Pull phase: The current highest element on b is always within k elements of the edge. Moving that element therefor means at most k ops. Moving n elements therefor has an upper bound of $O(nk)$.
 
-k grows like $\sqrt(n).
+k grows like $\sqrt(n)$.
 
 All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$. Thus $O(n\sqrt n)$.
 
