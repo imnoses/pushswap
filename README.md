@@ -111,4 +111,39 @@ Example (`./push_swap --bench --simple 4 67 3 87 23`):
 
 # Instructions
 
+### Requirements
+
+- A C compiler lie `cc`
+- `make`
+
+### Compilation
+
+From the repository root run:
+```sh
+make        # builds libft, then the push_swap executable
+make clean  # removes object files
+make fclean # removes object files and the executable
+make re     # fclean followed by all
+```
+
+### Usage
+
+```sh
+./push_swap [strategy] [--bench] <numbers...>
+```
+Numbers can be given as seperate arguments or as a quoted string with spaces in between the numbers. The program then prints the operations, one per line, to stdout. Nothing is printed for an empty input or a already sorted one.
+In benchmark mode the report gets printed to stderr.
+
+| Flag         | Strategy                                           |
+|--------------|----------------------------------------------------|
+| `--simple`   | Greedy insertion, O(n²)                            |
+| `--medium`   | Chunk-based, O(n√n)                                |
+| `--complex`  | Quicksort with DP-chosen pivots, O(n log n)        |
+| `--adaptive` | Chooses a strategy from the input's disorder       |
+| *(none)*     | Same as `--adaptive`                               |
+| `--bench`    | Prints a report to stderr after the operations     |
+
+In adaptive mode, input with less then 20% uses Simple, input below 50% uses Medium and anything above uses Complex.
+Invalid Inputs prints `Error` followed by a newline. Invalid inputs include non-numeric inputs, duplicates and values outside the `int` range.
+
 # Resources
