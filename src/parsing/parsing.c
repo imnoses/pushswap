@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/28 17:06:36 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/07 17:53:57 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/10 14:44:14 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static t_data	*init_stacks(int *numbers, int n)
 	d->disorder = compute_disorder(numbers, n);
 	d->a.arr = malloc(n * sizeof(int));
 	d->b.arr = malloc(n * sizeof(int));
-	exit_if(!d->a.arr || !d->b.arr || d->a.size < 1, d);
+	exit_if((!d->a.arr || !d->b.arr) && n > 0, d);
 	ft_memcpy(d->a.arr, numbers, n * sizeof(int));
 	return (d);
 }
@@ -70,8 +70,8 @@ static ssize_t	fill_array(int argc, char **argv, int *nums)
 	while (i < argc)
 	{
 		num_strs = splitws(argv[i++]);
-		if (!num_strs)
-			return (-1);
+		if (!num_strs || !num_strs[0])
+			return (free(num_strs), -1);
 		k = -1;
 		while (num_strs[++k])
 		{
@@ -126,11 +126,11 @@ t_data	*pars_args(int argc, char **argv)
 	if (!nums && size > 0)
 		exit((ft_putendl_fd("Error", 2), 1));
 	size = fill_array(argc - offset, argv + offset, nums);
-	if (size == 0)
-		exit((free(nums), 0));
-	if (size < 0 || !index_array(nums, size))
+	if (size < 0 || (size > 0 && !index_array(nums, size)))
 		exit((ft_putendl_fd("Error", 2), free(nums), 1));
 	data = init_stacks(nums, size);
 	pars_flags(argc, argv, data);
+	if (data->n == 0)
+		exit((free_data(data), 0));
 	return (data);
 }
