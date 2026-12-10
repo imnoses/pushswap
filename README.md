@@ -84,6 +84,25 @@ After that we can start at each of those states and see where we end up tying al
 If it is a new state we store it with cost 2. If its a state we already reached (by nature with lower or equivilant cost) we ignore it.
 We keep going with this approach until we have found every permutation of K_LEAF leafs.
 
+#### Complexity
+Ops per layer: On every layer of splitting every element is moved one with a max of 3 ops. This is at most 3n ops per layer. 
+Number of layers: Since the DP is a minimization of ops and equal thirds is one of the options, it can never we worse than if we chose equal thirds. Even with equal thirds there would only be O(log n ) layers.
+This gives O(n log n) ops even before taking advantage of leaf-solving, DP or any merge-passes we do later. All of them are garantued to only produce improvements.
+
+#### Concrete upper bound for n=500
+We can do better than just an asymptotic upper bound if we look at n=500 specifically.
+Here is a simple proof that the number of operations will always be below 5500 for n=500 and the program configured with K_LEAF = 7:
+
+1. **Splitting:** The pivoting plan only depends on n, not the permutation of ranks. For a fixed n of 500 the split results in 78 leafs and costs exactly 2666 (for every split level we calculate part size x route length for every split).
+2. **Solving the Leafs:** Each of the 78 leafs have at most 7 elements. From the BFS distance table we can read that there is no permutation of 7 elements on any location that takes more than 20 steps to solve onto the top of a. Therefor, solving the leafs can at most take $78 \cdot 20$ steps.
+3. **Total:** This results in $2666 + 78 \cdot 20 = 4226$ operations as an upper bound for n=500 . $\square$ 
+
+Later optimizations only improve the total.
+
+Tighter bounds (including < 4000) can be proofen with a bit more effort but because 4226 s already far below 5500 i will leaf it at that.
+
+Note that this proof does only apply to the complex algorithm. Should the adaptive version choose the medium or even simple algorithm, the bound doesn't apply.
+
 
 ### Benchmark mode
 
@@ -92,8 +111,8 @@ stdout
 
 Example (`./push_swap --bench --simple 4 67 3 87 23`):
 
-    [bench] disorder:  40.00%
-    [bench] strategy:  Simple / O(n²)
+    [bench] disorder: 40.00%
+    [bench] strategy: Simple / O(n²)
     [bench] total_ops: 9
     [bench] sa:  1  sb:  0  ss:  0  pa:  2  pb:  2
     [bench] ra:  0  rb:  0  rr:  0  rra:  4  rrb:  0  rrr:  0
