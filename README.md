@@ -4,164 +4,211 @@
 
 ## Algorithms
 
+### Simple strategy: greedy insertion ($O(n^2)$)
 
-### Simple strategy: greedy insertion ($O(n²)$)
+**Idea:** Keep stack B sorted in descending order, then bring everything back to A in order.
+At each step, insert whichever element of A is cheapest to move.
 
-**Idea.** Keep stack B sorted in descending order, then bring everything
-back to A in order. At each step, insert whichever element of A is cheapest
-to move.
-
-**Steps.**
-1. If the stack is already sorted, do nothing. Sizes 2 and 3 are solved
-   directly with a small case table.
+**Steps:**
+1. If the stack is already sorted, do nothing.
+   Sizes 2 and 3 are solved directly with a small case table.
 2. Push two elements from A to B as seeds.
 3. While more than three elements remain in A:
-   - For every element of A, find its target position in B: the position of
-     the largest value smaller than it, or the maximum of B if none exists.
+   - For every element of A, find its target position in B: the position of the largest value smaller than it, or the maximum of B if none exists.
    - Compute the rotation cost for both stacks.
    - Move the cheapest element, rotate both stacks into place and push.
 4. Sort the remaining three elements in A.
-5. Push everything back from B. Each element goes above its target in A,
-   which is the smallest larger value, or the minimum if none exists.
+5. Push everything back from B.
+   Each element goes above its target in A, which is the smallest larger value, or the minimum if none exists.
 6. Rotate A so the minimum is on top.
 
-**Why it is O(n²).** 
-The op complexity is O(n^2) because we move n elements, rotating at most n times per. Then we move them back with at most n moves again.
-This leaves us with O(n^2) operations.
+**Why it is $O(n^2)$:**
+The op complexity is $O(n^2)$ because we move n elements, rotating at most n times per.
+Then we move them back with at most n moves again.
+This leaves us with $O(n^2)$ operations.
 
-**Measured results.**  Sorted input produces 0 operations. Before optimization
-on 100 random values, the runs averaged 630 operations, and on 500 random
-values, 5958 operations.
-After optimization, runs for 100 random values averaged 582 operations, and
-on 500 random values, 5338 operations.
+**Measured results:**
+Sorted input produces 0 operations.
+Before optimization on 100 random values, the runs averaged 630 operations, and on 500 random values, 5958 operations.
+After optimization, runs for 100 random values averaged 582 operations, and on 500 random values, 5338 operations.
 
 ### Medium strategy: K-sort ($O(n \sqrt n)$)
 
-**Idea.** We keep rotating stack a and look for the i-th smallest element, accepting elements up to k bigger.
-When we find an acceptable element we push it to b and increment i. If the element is below i, we also rotate it down to the bottom of b.
-This way we have bigger values further out from the center and thereby closer to the edges where it can be pushed to a.
-As soon as we moved everything to b, we start inserting the elements back to a, starting with the biggest. Because of the way we pushed them to b initially, the biggest can't be far from the edge.
+**Idea:** We keep rotating stack A and look for the i-th smallest element, accepting elements up to k bigger.
+When we find an acceptable element we push it to B and increment i.
+If the element is below i, we also rotate it down to the bottom of B.
+This way we have bigger values further out from the center and thereby closer to the edges where it can be pushed to A.
+As soon as we moved everything to B, we start inserting the elements back to A, starting with the biggest.
+Because of the way we pushed them to B initially, the biggest can't be far from the edge.
 One small optimization is that if the 2nd biggest element is closer than the biggest, that one will be pushed and after pushing the biggest, `sa` will be executed to set the order right again.
-Since for n < 40 Insertion-Sort is better, we fall back to it below n = 40.
+Since for $n < 40$ Insertion-Sort is better, we fall back to it below $n = 40$.
 
-**Why it is $O(n\sqrt n)$.**
-Push phase: The window always contains k+1 elements that are still in a. This means one full rotation of a moves k+1 elements to b. So we have $\frac{n}{k}$ sweeps taking in total $\leq \frac{n^2}{k}$ ops.
+**Why it is $O(n \sqrt n)$:**
 
-Pull phase: The current highest element on b is always within k elements of the edge. Moving that element therefore means at most k ops. Moving n elements therefore has an upper bound of $O(nk)$.
+**Push phase:** The window always contains k+1 elements that are still in A.
+This means one full rotation of A moves k+1 elements to B.
+So we have $\frac{n}{k}$ sweeps taking in total $\leq \frac{n^2}{k}$ ops.
 
-k grows like $\sqrt(n)$.
+**Pull phase:** The current highest element on B is always within k elements of the edge.
+Moving that element therefore means at most k ops.
+Moving n elements therefore has an upper bound of $O(nk)$.
 
-All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$. Thus $O(n\sqrt n)$.
+k grows like $\sqrt{n}$.
 
-### Complex strategy: 3-Way Quick Sort with DP for finding ideal Pivots ($O(n \log n)$)
+All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$.
+Thus $O(n \sqrt n)$.
 
-#### Basic Concept
-We treat each end of each stack as one location, giving us 4. This means that from every location we can push to 3 others.
+### Complex strategy: 3-way quick sort with DP for finding ideal pivots ($O(n \log n)$)
+
+#### Basic concept
+
+We treat each end of each stack as one location, giving us 4.
+This means that from every location we can push to 3 others.
 We then split the current chunk into low, middle and high numbers, (pivots determined by DP described below) pushing each part into its own location.
-When we recursively split the largest chunk until it has K_LEAF elements or less.
-At this point the leaf solver finds the ideal path from that location and permutation of relative ranks to having all elements sorted at the top of a.
+When we recursively split the largest chunk until it has `K_LEAF` elements or less.
+At this point the leaf solver finds the ideal path from that location and permutation of relative ranks to having all elements sorted at the top of A.
 
-#### Dynamic Programming for finding Pivots
+#### Dynamic programming for finding pivots
+
 Instead of splitting the chunk into equal thirds we use Dynamic Programming to determine the ideal split (ignoring later optimization).
-The rationale behind that is that moving to different locations has different costs associated with it. Moving from A_BOT to A_TOP for example takes only one op (rra), while moving the same element to B_BOT takes 3 (rra, pb, rb).
-DP now calculates the ideal split for n elements starting by n=1 for every location. Only after figuring it out for all 4 locations n is incremented. 
-Up to n=K_LEAF it takes the average cost of moving n elements sorted to the top of a using the leaf solver.
+The rationale behind that is that moving to different locations has different costs associated with it.
+Moving from `A_BOT` to `A_TOP` for example takes only one op (`rra`), while moving the same element to `B_BOT` takes 3 (`rra`, `pb`, `rb`).
+DP now calculates the ideal split for n elements starting by $n = 1$ for every location.
+Only after figuring it out for all 4 locations n is incremented.
+Up to $n =$ `K_LEAF` it takes the average cost of moving n elements sorted to the top of A using the leaf solver.
 After that the cost is calculated by trying every split and adding the previously calculated costs for each part at its destination location.
 
-**Runtime and Performance improvements of DP.** The naive version of this DP would run in $O(n^3)$ steps (not operations!). While the subject doesn't care about runtime and at n=500 a few seconds are acceptable, decreasing the runtime complexity makes the algorithm work for larger n in reasonable time.
-Luckily there is a very simple way of getting it down to $O(n^2)$. Along with computing the 3-Way split, we also compute the ideal 2-Way split as if we only had low and mid parts available.
-Those can then be used by later cells, only splitting into two again, between the precalculated ideal 2-Way and the high part. This way each part only compares at most $n$ options, $n$ times.
-This results in a runtime of $O(n^2)$ which in practice executes in ms for n=500 and very reasonable time for large n.
+**Runtime and performance improvements of DP:**
+The naive version of this DP would run in $O(n^3)$ steps (not operations!).
+While the subject doesn't care about runtime and at $n = 500$ a few seconds are acceptable, decreasing the runtime complexity makes the algorithm work for larger n in reasonable time.
+Luckily there is a very simple way of getting it down to $O(n^2)$.
+Along with computing the 3-way split, we also compute the ideal 2-way split as if we only had low and mid parts available.
+Those can then be used by later cells, only splitting into two again, between the precalculated ideal 2-way and the high part.
+This way each part only compares at most $n$ options, $n$ times.
+This results in a runtime of $O(n^2)$ which in practice executes in ms for $n = 500$ and very reasonable time for large n.
 
-#### BFS Leaf Solver
+#### BFS leaf solver
+
 At the end of each recursive call of splitting chunks there needs to be a criterion when to stop.
 The naive approach is to stop once there is only one element, since that is naturally sorted.
 A little more interesting is to stop at 2 elements and swap them if necessary.
-The same idea we can take further, by increasing the amount of elements and storing how to ideally solve them to the top of a.
-For this I have implemented a Breadth First Search (BFS) algorithm, exploring every possible permutation of k elements at all 4 locations and finding the fastest way to our goal (sorted at the top of a)
+The same idea we can take further, by increasing the amount of elements and storing how to ideally solve them to the top of A.
+For this I have implemented a Breadth First Search (BFS) algorithm, exploring every possible permutation of k elements at all 4 locations and finding the fastest way to our goal (sorted at the top of A)
 Because every operation has an operation that exactly undoes it, the cost from the goal to any state is the same as from the state to the goal.
 This means we can start at the goal and try all 11 ops, storing what state we've reached with which cost.
 After that we can start at each of those states and see where we end up trying all the 11 ops.
-If it is a new state we store it with cost 2. If its a state we already reached (by nature with lower or equivalent cost) we ignore it.
-We keep going with this approach until we have found every permutation of K_LEAF leaves.
+If it is a new state we store it with cost 2.
+If its a state we already reached (by nature with lower or equivalent cost) we ignore it.
+We keep going with this approach until we have found every permutation of `K_LEAF` leaves.
 
-#### Optimizing Low disorder and small n
-One very simple trick we implemented was to run the simple algorithm after completing the run. If the simple algorithm results in lower numbers we take those.
-We still are within O(n log n) because we take a minimum of two things, one of them is always in O(n log n).
+#### Optimizing low disorder and small n
+
+One very simple trick we implemented was to run the simple algorithm after completing the run.
+If the simple algorithm results in lower numbers we take those.
+We still are within $O(n \log n)$ because we take a minimum of two things, one of them is always in $O(n \log n)$.
 This 2nd run pays off for very small n (up to around 12) and for almost sorted lists.
-Because the simple algorithm has a real runtime complexity (not the way its understood in this project) of O(n^3) we only use it for n up to 1000 to avoid slowing down the complex algorithm.
+Because the simple algorithm has a real runtime complexity (not the way its understood in this project) of $O(n^3)$ we only use it for n up to 1000 to avoid slowing down the complex algorithm.
 
 #### Complexity
-Ops per layer: On every layer of splitting every element is moved one with a max of 3 ops. This is at most 3n ops per layer. 
-Number of layers: Since the DP is a minimization of ops and equal thirds is one of the options, getting to the leaves can never be worse than if we chose equal thirds. Even with equal thirds there would only be O(log n ) layers with a constant for the leaves.
-This gives O(n log n) ops even before taking advantage of leaf-solving, DP or any merge-passes we do later. All of them are guaranteed to only produce improvements.
 
-**Real Time Complexity:**
+**Ops per layer:** On every layer of splitting every element is moved one with a max of 3 ops.
+This is at most $3n$ ops per layer.
+
+**Number of layers:** Since the DP is a minimization of ops and equal thirds is one of the options, getting to the leaves can never be worse than if we chose equal thirds.
+Even with equal thirds there would only be $O(\log n)$ layers with a constant for the leaves.
+
+This gives $O(n \log n)$ ops even before taking advantage of leaf-solving, DP or any merge-passes we do later.
+All of them are guaranteed to only produce improvements.
+
+**Real time complexity:**
 Although the subject only concerns itself with "time complexity" understood as asymptotic complexity of operations in relationship to n, for practical reasons actual time complexity is a factor.
-1. The part dominating the rest is the DP table generation. It creates a table of size n at 4 locations. For every one of those cells it tries up to n splits two times.
-This falls into O(n^2) and thereby dominates the rest.
-2. The recursive splitting handles n elements per layer and splits O(log n) times. That's O(n log n).
-3. The leaf solver is the same size irrespective of n, giving us O(1).
-4. The merge-pass at the end is linear per op so O(op). We have O(n log n) ops so it takes O(n log n).
-5. Trying out the simple algo takes O(n^3) but only up to n = 1000. This means we can bound it by a constant.
-So overall we have a real time complexity of O(n^2) with an op complexity of O(n log n).
 
-**Real Space complexity:**
-Space complexity is dominated by the ops list with O(n log n) space requirements. Every other part is linear or below.
+1. The part dominating the rest is the DP table generation.
+   It creates a table of size n at 4 locations.
+   For every one of those cells it tries up to n splits two times.
+   This falls into $O(n^2)$ and thereby dominates the rest.
+2. The recursive splitting handles n elements per layer and splits $O(\log n)$ times.
+   That's $O(n \log n)$.
+3. The leaf solver is the same size irrespective of n, giving us $O(1)$.
+4. The merge-pass at the end is linear per op so $O(\text{ops})$.
+   We have $O(n \log n)$ ops so it takes $O(n \log n)$.
+5. Trying out the simple algo takes $O(n^3)$ but only up to $n = 1000$.
+   This means we can bound it by a constant.
 
-#### Concrete upper bound for n=500
-We can do better than just an asymptotic upper bound if we look at n=500 specifically.
-Here is a simple proof that the number of operations will always be below 5500 for n=500 and the program configured with K_LEAF = 7:
+So overall we have a real time complexity of $O(n^2)$ with an op complexity of $O(n \log n)$.
 
-1. **Splitting:** The pivoting plan only depends on n, not the permutation of ranks. For a fixed n of 500 the split results in 78 leaves and costs exactly 2666 (for every split level we calculate part size x route length for every split).
-2. **Solving the Leaves:** Each of the 78 leaves have at most 7 elements. From the BFS distance table we can read that there is no permutation of 7 elements on any location that takes more than 20 steps to solve onto the top of a. Therefore, solving the leaves can at most take $78 \cdot 20$ steps.
-3. **Total:** This results in $2666 + 78 \cdot 20 = 4226$ operations as an upper bound for n=500 . $\square$ 
+**Real space complexity:**
+Space complexity is dominated by the ops list with $O(n \log n)$ space requirements.
+Every other part is linear or below.
+
+#### Concrete upper bound for $n = 500$
+
+We can do better than just an asymptotic upper bound if we look at $n = 500$ specifically.
+Here is a simple proof that the number of operations will always be below 5500 for $n = 500$ and the program configured with `K_LEAF = 7`:
+
+1. **Splitting:** The pivoting plan only depends on n, not the permutation of ranks.
+   For a fixed n of 500 the split results in 78 leaves and costs exactly 2666 (for every split level we calculate part size $\cdot$ route length for every split).
+2. **Solving the leaves:** Each of the 78 leaves have at most 7 elements.
+   From the BFS distance table we can read that there is no permutation of 7 elements on any location that takes more than 20 steps to solve onto the top of A.
+   Therefore, solving the leaves can at most take $78 \cdot 20$ steps.
+3. **Total:** This results in $2666 + 78 \cdot 20 = 4226$ operations as an upper bound for $n = 500$ . $\square$
 
 Later optimizations only improve the total.
 
 Tighter bounds (including < 4000) can be proven with a bit more effort but because 4226 is already far below 5500 I will leave it at that.
 
-Note that this proof does only apply to the complex algorithm. Should the adaptive version choose the medium or even simple algorithm, the bound doesn't apply.
+Note that this proof does only apply to the complex algorithm.
+Should the adaptive version choose the medium or even simple algorithm, the bound doesn't apply.
 
-### General Merge Pass Optimization
+### General merge pass optimization
+
 Irrespective of the algorithm chosen, before we print the operations we run a simple merge-pass over the ops to avoid unnecessary ops and join two stack ops together.
-The idea is simple: We split the ops into two lists depending on where they have an effect. RR, RRR and SS get split into the respective one stack ops.
-PA and PB both change both stacks depending on the state of the other. We treat them as walls.
-Between those we only care about the order of the ops on the stack, not what happens on the other. This makes it possible to rearrange them in a way we can join them with ops on the other stack of the same kind.
+The idea is simple: We split the ops into two lists depending on where they have an effect.
+`rr`, `rrr` and `ss` get split into the respective one stack ops.
+`pa` and `pb` both change both stacks depending on the state of the other.
+We treat them as walls.
+Between those we only care about the order of the ops on the stack, not what happens on the other.
+This makes it possible to rearrange them in a way we can join them with ops on the other stack of the same kind.
 
 For example:
+
+```text
 rb sb ra sb ra sa
+```
 
 would become:
+
+```text
 A: ra ra sa
 B: rb sb sb
+```
 
-Here we first cancel opposites, meaning sb sb gets deleted. Then we can merge ra and rb to rr.
-In the end we have rr ra sa, three less then before. 
+Here we first cancel opposites, meaning `sb sb` gets deleted.
+Then we can merge `ra` and `rb` to `rr`.
+In the end we have `rr ra sa`, three less then before.
 
 ### Benchmark mode
 
-`--bench` prints a report to **stderr** after the operations are printed to
-stdout
+`--bench` prints a report to `stderr` after the operations are printed to `stdout`
 
 Example (`./push_swap --bench --simple 4 67 3 87 23`):
 
-    [bench] disorder: 40.00%
-    [bench] strategy: Simple / O(n²)
-    [bench] total_ops: 9
-    [bench] sa:  1  sb:  0  ss:  0  pa:  2  pb:  2
-    [bench] ra:  0  rb:  0  rr:  0  rra:  4  rrb:  0  rrr:  0
+```text
+[bench] disorder: 40.00%
+[bench] strategy: Simple / O(n²)
+[bench] total_ops: 9
+[bench] sa:  1  sb:  0  ss:  0  pa:  2  pb:  2
+[bench] ra:  0  rb:  0  rr:  0  rra:  4  rrb:  0  rrr:  0
+```
 
-**How it works.**
+**How it works:**
 - The total is the length of the recorded operation list.
-- The per-operation counts come from one pass over that list, with a count
-  array indexed by the operation enum. The counts sum to the total.
-- Disorder is stored as hundredths of a percent and printed with two
-  decimals.
-- The strategy line shows the chosen strategy and its complexity class. In
-  Adaptive mode it shows the strategy the selector picked.
-- Output goes through `printferr`, our own formatter which is a truncated
-  [ft_printf](https://github.com/paulischmauli/ft_printf) with fd set to 2.
+- The per-operation counts come from one pass over that list, with a count array indexed by the operation enum.
+  The counts sum to the total.
+- Disorder is stored as hundredths of a percent and printed with two decimals.
+- The strategy line shows the chosen strategy and its complexity class.
+  In Adaptive mode it shows the strategy the selector picked.
+- Output goes through `printferr`, our own formatter which is a truncated [ft_printf](https://github.com/paulischmauli/ft_printf) with fd set to 2.
 
 # Instructions
 
@@ -173,6 +220,7 @@ Example (`./push_swap --bench --simple 4 67 3 87 23`):
 ### Compilation
 
 From the repository root run:
+
 ```sh
 make        # builds libft, then the push_swap executable
 make clean  # removes object files
@@ -185,8 +233,11 @@ make re     # fclean followed by all
 ```sh
 ./push_swap [strategy] [--bench] <numbers...>
 ```
-Numbers can be given as separate arguments or as a quoted string with spaces in between the numbers. The program then prints the operations, one per line, to stdout. Nothing is printed for an empty input or a already sorted one.
-In benchmark mode the report gets printed to stderr.
+
+Numbers can be given as separate arguments or as a quoted string with spaces in between the numbers.
+The program then prints the operations, one per line, to `stdout`.
+Nothing is printed for an empty input or a already sorted one.
+In benchmark mode the report gets printed to `stderr`.
 
 | Flag         | Strategy                                           |
 |--------------|----------------------------------------------------|
@@ -195,9 +246,10 @@ In benchmark mode the report gets printed to stderr.
 | `--complex`  | Quicksort with DP-chosen pivots, O(n log n)        |
 | `--adaptive` | Chooses a strategy from the input's disorder       |
 | *(none)*     | Same as `--adaptive`                               |
-| `--bench`    | Prints a report to stderr after the operations     |
+| `--bench`    | Prints a report to `stderr` after the operations   |
 
 In adaptive mode, input with less then 20% uses Simple, input below 50% uses Medium and anything above uses Complex.
-Invalid Inputs prints `Error` followed by a newline. Invalid inputs include non-numeric inputs, duplicates and values outside the `int` range.
+Invalid Inputs prints `Error` followed by a newline.
+Invalid inputs include non-numeric inputs, duplicates and values outside the `int` range.
 
 # Resources
