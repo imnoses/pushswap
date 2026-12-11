@@ -4,7 +4,7 @@
 
 ## Algorithms
 
-### Simple strategy: greedy insertion ($O(n^2)$)
+### Simple strategy: greedy insertion ( $O(n^2)$ )
 
 **Idea:** Keep stack B sorted in descending order, then bring everything back to A in order.
 At each step, insert whichever element of A is cheapest to move.
@@ -32,7 +32,7 @@ Sorted input produces 0 operations.
 Before optimization on 100 random values, the runs averaged 630 operations, and on 500 random values, 5958 operations.
 After optimization, runs for 100 random values averaged 582 operations, and on 500 random values, 5338 operations.
 
-### Medium strategy: K-sort ($O(n \sqrt n)$)
+### Medium strategy: K-sort ( $O(n \sqrt n)$ )
 
 **Idea:** We keep rotating stack A and look for the i-th smallest element, accepting elements up to k bigger.
 When we find an acceptable element we push it to B and increment i.
@@ -58,7 +58,7 @@ k grows like $\sqrt{n}$.
 All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$.
 Thus $O(n \sqrt n)$.
 
-### Complex strategy: 3-way quick sort with DP for finding ideal pivots ($O(n \log n)$)
+### Complex strategy: 3-way quick sort with DP for finding ideal pivots ( $O(n \log n)$ )
 
 #### Basic concept
 
