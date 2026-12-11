@@ -25,9 +25,9 @@ to move.
    which is the smallest larger value, or the minimum if none exists.
 6. Rotate A so the minimum is on top.
 
-**Why it is O(n²).** For each of the n elements, we scan all remaining
-elements of A, and finding a target is itself a scan of B. That is n rounds
-of O(n) work.
+**Why it is O(n²).** 
+The op complexity is O(n^2) because we move n elements, rotating at most n times per. Then we move them back with at most n moves again.
+This leafs us with O(n^2) operations.
 
 **Measured results.**  Sorted input produces 0 operations. Before optimization
 on 100 random values, the runs averaged 630 operations, and on 500 random
@@ -42,6 +42,7 @@ When we find an acceptable element we push it to b and increment i. If the eleme
 This way we have bigger values further out from the center and thereby closer to the edges where it can be pushed to a.
 As soon as we moved everything to b, we start inserting the elements back to a, starting with the biggest. Because of the way we pushed them to b initially, the biggest can't be far from the edge.
 One small optimization is that if the 2nd biggest element is closer than the biggest, that one will be pushed and after pushing the biggest, `sa` will be executed to set the order right again.
+Since for n < 40 Insertion-Sort is better, we fall back to it below n = 40.
 
 **Why it is $O(n\sqrt n)$.**
 Push phase: The window always contains k+1 elements that are still in a. This means one full rotation of a moves k+1 elements to b. So we have $\frac{n}{k}$ sweeps taking in total $\leq \frac{n^2}{k}$ ops.
@@ -57,7 +58,7 @@ All together that is $\frac{n^2}{k} + nk \text{ with } k \in \Theta(\sqrt n)$. T
 #### Basic Concept
 We treat each end of each stack as one location, giving us 4. This means that from every location we can push to 3 others.
 We then split the current chunk into low, middle and high numbers, (pivots determined by DP described below) pushing each part into its own location.
-When we recursively split the largest chunk until it has less than K_LEAF elements.
+When we recursively split the largest chunk until it has K_LEAF elements or less.
 At this point the leaf solver finds the ideal path from that location and permutation of relative ranks to having all elements sorted at the top of a.
 
 #### Dynamic Programming for finding Pivots
@@ -84,10 +85,29 @@ After that we can start at each of those states and see where we end up tying al
 If it is a new state we store it with cost 2. If its a state we already reached (by nature with lower or equivilant cost) we ignore it.
 We keep going with this approach until we have found every permutation of K_LEAF leafs.
 
+#### Optimizing Low disorder and small n
+One very simple trick we implemented was to run the simple algorithm after completing the run. If the simple algorithm results in lower numbers we take those.
+We still are within O(n log n) because we take a minimum of two things, one of them is always in O(n log n).
+This 2nd run pays of for very small n (up to around 12) and for almost sorted lists.
+Because the simple algorithm has a real runtime complexity (not the way its understood in this project) of O(n^3) we only use it for n up to 1000 to avoid slowing down the complex algorithm.
+
 #### Complexity
 Ops per layer: On every layer of splitting every element is moved one with a max of 3 ops. This is at most 3n ops per layer. 
-Number of layers: Since the DP is a minimization of ops and equal thirds is one of the options, it can never we worse than if we chose equal thirds. Even with equal thirds there would only be O(log n ) layers.
+Number of layers: Since the DP is a minimization of ops and equal thirds is one of the options, getting to the leafs can never we worse than if we chose equal thirds. Even with equal thirds there would only be O(log n ) layers with a constant for the leafs.
 This gives O(n log n) ops even before taking advantage of leaf-solving, DP or any merge-passes we do later. All of them are garantued to only produce improvements.
+
+**Real Time Complexity:**
+Although the subject only concerns itself with "time complexity" understood as asymptotic complexity of operations in relationship to n, for practical reasons actual time complexity is a factor.
+1. The part dominating the rest is the DP table generation. It creates a table of size n at 4 locations. For every one of those cells it tries up to n splits two times.
+This falls into O(n^2) and thereby dominates the rest.
+2. The recursive splitting handles n elements per layer and splits O(log n) times. That's O(n log n).
+3. The leaf solver is the same size irrespective of n, giving us O(1).
+4. The merge-pass at the end is linear per op so O(op). We have O(n log n) ops so it takes O(n log n).
+5. Trying out the simple algo takes O(n^3) but only up to n = 1000. This means we can bound it by a constant.
+So overall we have a real time complexity of O(n^2) with an op complexity of O(n log n).
+
+**Real Space complexity:**
+Space complexity is dominated by the ops list with O(n log n) space requirements. Every other part is linear or below.
 
 #### Concrete upper bound for n=500
 We can do better than just an asymptotic upper bound if we look at n=500 specifically.
@@ -103,6 +123,21 @@ Tighter bounds (including < 4000) can be proofen with a bit more effort but beca
 
 Note that this proof does only apply to the complex algorithm. Should the adaptive version choose the medium or even simple algorithm, the bound doesn't apply.
 
+### General Merge Pass Optimization
+Irrespective of the algorithm chosen, before we print the operations we run a simple merge-pass over the ops to avoid unneccessary ops and join two stack ops together.
+The idea is simple: We split the ops into two lists depending on where they have an effect. RR, RRR and SS get split into the respective one stack ops.
+PA and PB both change both stacks depending on the state of the other. We treat them as walls.
+Between those we only care about the order of the ops on the stack, not what happens on the other. This makes it possible to rearrange them in a way we can join them with ops on the other stack of the same kind.
+
+For example:
+rb sb ra sb ra sa
+
+would become:
+A: ra ra sa
+B: rb sb sb
+
+Here we first cancle opposites, meaning sb sb gets deleted. Then we can merge ra and rb to rr.
+In the end we have rr ra sa, three less then before. 
 
 ### Benchmark mode
 
@@ -132,7 +167,7 @@ Example (`./push_swap --bench --simple 4 67 3 87 23`):
 
 ### Requirements
 
-- A C compiler lie `cc`
+- `cc`
 - `make`
 
 ### Compilation
