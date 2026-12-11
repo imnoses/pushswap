@@ -160,6 +160,42 @@ Tighter bounds (including < 4000) can be proven with a bit more effort but becau
 Note that this proof does only apply to the complex algorithm.
 Should the adaptive version choose the medium or even simple algorithm, the bound doesn't apply.
 
+### Adaptive strategy
+
+**Idea:** Measure how sorted the input already is and pick the strategy that fits that amount of disorder.
+Without a flag, `--adaptive` is used.
+
+**Disorder:** The disorder is the fraction of inverted pairs, meaning pairs where a bigger number appears before a smaller one, out of all $\frac{n(n-1)}{2}$ pairs.
+It is measured once, before any operation is made.
+For `4 67 3 87 23` there are 4 inverted pairs out of 10, so the disorder is 40%.
+Counting the pairs takes $O(n^2)$ time and $O(1)$ extra space, and no operations.
+Internally it is stored in hundredths of a percent, so 20% is 2000.
+
+**Thresholds:** The thresholds of 20% and 50% and the complexity target of each regime are given by the subject, so we did not tune them.
+We only chose which algorithm serves each regime.
+
+| Disorder          | Strategy                    | Operations     | Space (ops list) |
+|-------------------|-----------------------------|----------------|------------------|
+| below 20%         | Simple (greedy insertion)   | $O(n^2)$       | $O(n^2)$         |
+| 20% to below 50%  | Medium (K-sort)             | $O(n \sqrt n)$ | $O(n \sqrt n)$   |
+| 50% and above     | Complex (3-way quick sort)  | $O(n \log n)$  | $O(n \log n)$    |
+
+**Techniques per regime:**
+- **Below 20%:** Greedy insertion.
+  It always inserts the cheapest element, so it gets cheaper the less the input has to be moved.
+  The complex strategy would waste operations here, because its pivot plan depends only on n and ignores the existing order.
+- **20% to below 50%:** K-sort.
+  For $n < 40$ it hands over to greedy insertion, which is constant work for a bounded n and does not change the bound.
+- **50% and above:** The complex strategy, where the cost of the DP and the BFS leaf solver pays off.
+  For $n \le 1000$ it also runs greedy insertion afterwards and keeps the shorter result (see above).
+- **All regimes:** The merge pass runs over the final operation list.
+
+**Complexity:** In every regime the chosen strategy meets the target of that regime, because the selection itself makes no operations.
+Besides the ops list, every strategy only needs the two stacks, which is $O(n)$.
+The complex strategy additionally keeps the DP table, which is also $O(n)$.
+The merge pass allocates buffers of the size of the ops list, so it does not change the order of the space.
+The flags `--simple`, `--medium` and `--complex` skip the selection and force a strategy.
+
 ### General merge pass optimization
 
 Irrespective of the algorithm chosen, before we print the operations we run a simple merge-pass over the ops to avoid unnecessary ops and join two stack ops together.
@@ -226,6 +262,7 @@ make        # builds libft, then the push_swap executable
 make clean  # removes object files
 make fclean # removes object files and the executable
 make re     # fclean followed by all
+make bonus  # builds the checker executable
 ```
 
 ### Usage
@@ -252,4 +289,79 @@ In adaptive mode, input with less then 20% uses Simple, input below 50% uses Med
 Invalid Inputs prints `Error` followed by a newline.
 Invalid inputs include non-numeric inputs, duplicates and values outside the `int` range.
 
+### Bonus: checker
+
+The `checker` verifies that a list of operations actually sorts a stack.
+Build it with `make bonus`.
+
+```sh
+./checker <numbers...>
+```
+
+The stack is given the same way as for `push_swap`: as separate arguments or as a quoted string, with the first number on top of stack A.
+`checker` then reads operations from `stdin`, one per line, each ending with a newline, until the input ends or an empty line is read.
+Nothing is printed if no arguments are given.
+
+After reading, the operations are executed on the stack:
+- `OK` is printed to `stdout` if A is sorted in ascending order and B is empty.
+- `KO` is printed to `stdout` in every other case.
+- `Error` is printed to `stderr` and the exit code is 1 if an argument is invalid (same rules as for `push_swap`), or if a line is not one of the 11 operations (unknown, wrong case, extra characters or missing newline).
+
+The strategy flags of `push_swap` are not accepted by `checker`.
+
+Example:
+
+```text
+$ ./checker 3 2 1 0
+rra
+pb
+sa
+rra
+pa
+OK
+$ ./checker 3 2 1 0
+sa
+rra
+pb
+KO
+$ ./checker 3 2 one 0
+Error
+```
+
+To check `push_swap` directly:
+
+```sh
+ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
+```
+
 # Resources
+
+The Algorithms and Data-structures class at TU informed most of the decision making and algorithm design.
+Having a wide set of tools to try out was immensely helpful, especially considering the weird constraints of this project.
+
+## Contributions
+### spuschma (Simon)
+- General structure
+- Ring-Buffer Stacks
+- Part of the parsing
+- Complex Algorithm
+- Medium Algorithm
+- Merge-pass optimization
+- Bonus
+
+### paziehen (Paul)
+- Disorder calculation
+- Adaptive selection
+- Simple Algorithm
+- Benchmark
+
+## AI
+AI was used heavily for trying out promising paths and optimizations in a lab on Simon's server before deciding for the algorithms.
+The complex algorithm was developed by Simon utilizing everything they've learned from studying Computer Science, especially the course on Algorithms and Data-structures.
+
+AI was also used for testing, so we don't have to constantly switch branches, compare, leak check and so on.
+
+The following parts of this README were written by AI:
+- Adaptive strategy
+- Bonus Checker
+
