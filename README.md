@@ -246,6 +246,67 @@ Example (`./push_swap --bench --simple 4 67 3 87 23`):
   In Adaptive mode it shows the strategy the selector picked.
 - Output goes through `printferr`, our own formatter which is a truncated [ft_printf](https://github.com/paulischmauli/ft_printf) with fd set to 2.
 
+## Results
+
+**Setup:**
+Every row uses random permutations of n distinct integers, and every output was verified with the checker.
+Counts are operations after the merge pass, shown as average with (min–max).
+
+### Random input
+
+| n     | Trials | `--simple`              | `--medium`              | `--complex`             |
+|-------|-------:|-------------------------|-------------------------|-------------------------|
+| 100   | 200    | 586 (524–654)           | 533 (491–571)           | **512** (488–533)       |
+| 500   | 100    | 5397 (5097–5639)        | 4567 (4409–4796)        | **3536** (3494–3577)    |
+| 1000  | 40     | 14373 (13786–14918)     | 12043 (11767–12340)     | **7957** (7897–8037)    |
+| 2000  | 10     | 39102 (38523–39932)     | 32403 (32156–32741)     | **17712** (17678–17767) |
+
+The subject asks for fewer than 700 operations for $n = 100$ and fewer than 5500 for $n = 500$ to count as excellent.
+All three strategies stay below 700 at $n = 100$ in every run.
+At $n = 500$ `--medium` (worst 4796) and `--complex` (worst 3577) stay below 5500 in every run, while `--simple` only does so on average (worst 5639).
+
+### Very small n
+
+For $n \le 6$ every permutation was run, for larger n 300 random permutations.
+The cells show the average with the worst run in brackets.
+
+| n  | Inputs | `--simple`    | `--complex`   |
+|---:|-------:|--------------:|--------------:|
+| 1  | 1      | 0.00 (0)      | 0.00 (0)      |
+| 2  | 2      | 0.50 (1)      | 0.50 (1)      |
+| 3  | 6      | 1.17 (2)      | 1.17 (2)      |
+| 4  | 24     | 5.83 (8)      | 5.21 (8)      |
+| 5  | 120    | 7.28 (10)     | 7.00 (10)     |
+| 6  | 720    | 10.31 (13)    | 10.03 (13)    |
+| 7  | 300    | 13.50 (17)    | 12.93 (16)    |
+| 8  | 300    | 16.70 (21)    | 16.28 (20)    |
+| 9  | 300    | 20.22 (25)    | 19.48 (25)    |
+| 10 | 300    | 23.47 (28)    | 22.80 (28)    |
+| 11 | 300    | 27.34 (32)    | 26.73 (32)    |
+| 12 | 300    | 31.08 (39)    | 30.64 (36)    |
+
+`--medium` is identical to `--simple` here, because it hands over to greedy insertion below $n = 40$.
+
+### Different amounts of disorder
+
+Inputs with $n = 500$ were made by applying a number of random swaps to the sorted list, 20 inputs per row.
+`--adaptive` follows the thresholds of the subject, so it equals `--simple` below 20%, `--medium` from 20% to below 50% and `--complex` from 50%.
+
+| Disorder | `--simple` | `--medium` | `--complex` | `--adaptive` |
+|---------:|-----------:|-----------:|------------:|-------------:|
+| 0%       | 0          | 0          | 0           | 0            |
+| 1%       | 1665       | ==1556==       | 1665        | 1665         |
+| 5%       | 2070       | ==1948==       | 2070        | 2070         |
+| 10%      | ==2428==       | 2630       | ==2428==        | 2428         |
+| 20%      | 3338       | 3368       | ==3308==        | 3368         |
+| 30%      | 4059       | 3950       | ==3548==        | 3950         |
+| 50%      | 5409       | 4550       | ==3544==        | 3544         |
+| 70%      | 3965       | 5142       | ==3550==        | 3550         |
+| 80%      | 3250       | 5369       | ==3248==        | 3248         |
+| 90%      | ==2583==       | 5603       | ==2583==        | 2583         |
+| 100%     | ==1494==       | 5166       | ==1494==        | 1494         |
+
+
 # Instructions
 
 ### Requirements
@@ -364,4 +425,5 @@ AI was also used for testing, so we don't have to constantly switch branches, co
 The following parts of this README were written by AI:
 - Adaptive strategy
 - Bonus Checker
+- Results tables
 
