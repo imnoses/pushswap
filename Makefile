@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/08 20:50:48 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/12 13:51:43 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ B_NAME = checker
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror -O2 -fno-tree-loop-distribute-patterns
+CFLAGS = -Wall -Wextra -Werror -O2 -fno-builtin
 CPPFLAGS = -MMD -MP -I. -Iinclude -I$(LIBFT_DIR)
 RM = rm -f
 

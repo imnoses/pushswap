@@ -6,14 +6,14 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/09/13 15:42:53 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/08 20:51:22 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/12 13:51:55 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= libft.a
 
 CC		= cc
-CFLAGS		= -Wall -Wextra -Werror -O2 -fno-tree-loop-distribute-patterns
+CFLAGS		= -Wall -Wextra -Werror -O2 -fno-builtin
 CPPFLAGS	= -MMD -MP
 DEBUG		?= 0
 RM		= rm -f
