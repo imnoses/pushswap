@@ -289,22 +289,19 @@ The cells show the average with the worst run in brackets.
 
 ### Different amounts of disorder
 
-Inputs with $n = 500$ were made by applying a number of random swaps to the sorted list, 20 inputs per row.
-`--adaptive` follows the thresholds of the subject, so it equals `--simple` below 20%, `--medium` from 20% to below 50% and `--complex` from 50%.
-
 | Disorder | `--simple` | `--medium` | `--complex` | `--adaptive` |
 |---------:|-----------:|-----------:|------------:|-------------:|
-| 0%       | 0          | 0          | 0           | 0            |
-| 1%       | 1665       | ==1556==       | 1665        | 1665         |
-| 5%       | 2070       | ==1948==       | 2070        | 2070         |
-| 10%      | ==2428==       | 2630       | ==2428==        | 2428         |
-| 20%      | 3338       | 3368       | ==3308==        | 3368         |
-| 30%      | 4059       | 3950       | ==3548==        | 3950         |
-| 50%      | 5409       | 4550       | ==3544==        | 3544         |
-| 70%      | 3965       | 5142       | ==3550==        | 3550         |
-| 80%      | 3250       | 5369       | ==3248==        | 3248         |
-| 90%      | ==2583==       | 5603       | ==2583==        | 2583         |
-| 100%     | ==1494==       | 5166       | ==1494==        | 1494         |
+|       0% | 0          | 0          | 0           | 0            |
+|       1% | 1665       | **1556**   | 1665        | 1665         |
+|       5% | 2070       | **1948**   | 2070        | 2070         |
+|      10% | **2428**   | 2630       | **2428**    | 2428         |
+|      20% | 3338       | 3368       | **3308**    | 3368         |
+|      30% | 4059       | 3950       | **3548**    | 3950         |
+|      50% | 5409       | 4550       | **3544**    | 3544         |
+|      70% | 3965       | 5142       | **3550**    | 3550         |
+|      80% | 3250       | 5369       | **3248**    | 3248         |
+|      90% | **2583**   | 5603       | **2583**    | 2583         |
+|     100% | **1494**   | 5166       | **1494**    | 1494         |
 
 
 # Instructions
@@ -399,6 +396,10 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
 
 The Algorithms and Data-structures class at TU informed most of the decision making and algorithm design.
 Having a wide set of tools to try out was immensely helpful, especially considering the weird constraints of this project.
+
+We also brainstormed with many students on campus, finding clever approaches to make things work within the norm.
+
+Testing was done by hand, testing each others code, by a tester (https://github.com/ahmadkailany/Push_Swap_Tester) and many possible combinations of flags and inputs where run through valgrind and funcheck. Running those test was sometimes offloaded to AI for quicker iteration.
 
 ## Contributions
 ### spuschma (Simon)
