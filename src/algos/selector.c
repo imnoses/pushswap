@@ -6,21 +6,13 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 15:51:41 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/07 19:15:19 by paziehen        ###   ########.fr        */
+/*   Updated: 2026/12/13 11:42:25 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "algos.h"
 #include "greedy_insertion.h"
 #include "push_swap.h"
-
-// PLACEHOLDER! Gets replaced by the real algorithm.
-// It records no ops and reports success, so the output is NOT sorted yet.
-int	medium(t_data *d)
-{
-	(void)d;
-	return (1);
-}
 
 const t_algo	*select_algo(t_data *d)
 {
