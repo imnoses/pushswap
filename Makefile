@@ -6,7 +6,7 @@
 #    By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+          #
 #                                                +#+#+#+#+#+   +#+             #
 #    Created: 2026/10/24 16:22:11 by spuschma         #+#    #+#               #
-#    Updated: 2026/12/12 13:51:43 by spuschma        ###   ########.fr         #
+#    Updated: 2026/12/13 11:08:53 by spuschma        ###   ########.fr         #
 #                                                                              #
 # **************************************************************************** #
 
@@ -97,10 +97,6 @@ bonus: $(B_NAME)
 
 $(B_NAME): $(LIBFT) $(B_OBJS)
 	$(CC) $(B_OBJS) $(LIBFT) -o $(B_NAME)
-
-$(OBJ_DIR)/%.o: %.c Makefile
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/%.o: %.c Makefile
 	@mkdir -p $(dir $@)
