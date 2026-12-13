@@ -439,6 +439,7 @@ Testing was done by hand, testing each others code, by a tester (https://github.
 - Medium Algorithm
 - Merge-pass optimization
 - Bonus
+- Makefiles
 
 ### paziehen (Paul)
 - Disorder calculation
