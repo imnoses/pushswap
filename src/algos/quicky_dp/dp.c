@@ -6,7 +6,7 @@
 /*   By: spuschma <spuschma@student.42vienna.com>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/29 11:26:49 by spuschma         #+#    #+#              */
-/*   Updated: 2026/12/06 22:59:59 by spuschma        ###   ########.fr        */
+/*   Updated: 2026/12/13 12:45:43 by spuschma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static size_t	part_cost(t_dp_table *t, t_location loc, t_part part,
 			size)->cost);
 }
 
-static void	fill_2way_cost(t_dp_table *t, t_location loc, size_t s)
+static void	fill_two_way_cost(t_dp_table *t, t_location loc, size_t s)
 {
 	t_dp_cell	*cell;
 	size_t		low;
@@ -75,7 +75,7 @@ static void	fill_2way_cost(t_dp_table *t, t_location loc, size_t s)
 	}
 }
 
-static void	fill_3way_cost(t_dp_table *t, t_location loc, size_t n)
+static void	fill_three_way_cost(t_dp_table *t, t_location loc, size_t n)
 {
 	t_dp_cell	*cell;
 	t_dp_cell	*pair;
@@ -114,11 +114,11 @@ int	build_dp_table(t_dp_table *t)
 			if (i <= K_LEAF)
 				get_cell(t, loc, i)->cost = scaled_avg_bfs_leaf_cost(i, loc);
 			else
-				fill_3way_cost(t, loc, i);
+				fill_three_way_cost(t, loc, i);
 		}
 		loc = -1;
 		while (++loc < LOC_COUNT)
-			fill_2way_cost(t, loc, i);
+			fill_two_way_cost(t, loc, i);
 	}
 	return (1);
 }
