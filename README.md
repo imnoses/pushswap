@@ -59,7 +59,7 @@ This leaves us with $O(n^2)$ operations.
 **Measured results:**
 Sorted input produces 0 operations.
 Before optimization on 100 random values, the runs averaged 630 operations, and on 500 random values, 5958 operations.
-After optimization, runs for 100 random values averaged 582 operations, and on 500 random values, 5338 operations.
+After optimization, runs for 100 random values averaged 586  operations, and on 500 random values, 5397 operations.
 
 ### Medium strategy: K-sort ( $O(n \sqrt n)$ )
 
