@@ -2,6 +2,35 @@
 
 # Description
 
+`push_swap` is a sorting project from the 42 curriculum. The program receives a list of unique integers and sorts the using two stacks, **a** and **b** and a limited set of operations, which are `sa`, `sb`, `ss`, `pa`, `pb`,
+`ra`, `rb`, `rr`, `rra`, `rrb` and `rrr`. It then prints, line by line, the shortest sequence of operations.
+
+### Overview
+
+The input is first converted into to their respective ranks.
+For example:
+
+```text
+1 3 5 7 9
+```
+would become:
+
+```text
+1 2 3 4 5
+```
+A disorder calculator then measures  how far the input is from sorted, from 0% (sorted) to 100% (reversed). Then one of four strategies gets selected with a flag.
+- **Simple** (`--simple`): greedy insertion, O(n²).
+- **Medium** (`--medium`): k-sort, O(n√n).
+- **Complex** (`--complex`): a three-way quicksort whose splits come from
+  dynamic programming, O(n log n).
+- **Adaptive** (`--adaptive`, also the default): picks Simple, Medium or
+  Complex from the measured disorder.
+
+Every strategy only changes the stack and records the move. Before printing the program verifies the result so a invalid sequence never reaches stdout.
+
+With `--bench`, the program also prints a report to stderr: the disorder, the chosen strategy and its complexity class, the total operation count, and a count for each of the eleven operations. Because it goes to stderr, the
+operations can still be piped into the checker.
+
 ## Algorithms
 
 ### Simple strategy: greedy insertion ( $O(n^2)$ )
@@ -416,6 +445,7 @@ Testing was done by hand, testing each others code, by a tester (https://github.
 - Adaptive selection
 - Simple Algorithm
 - Benchmark
+- `printferr` - small printf-style function, that writes to fd2
 
 ## AI
 AI was used heavily for trying out promising paths and optimizations in a lab on Simon's server before deciding for the algorithms.
